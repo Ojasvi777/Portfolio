@@ -1,54 +1,41 @@
-'use client';
-
-import React, { useState } from 'react';
-import { usePathname } from 'next/navigation';
+import type { Metadata } from 'next';
+import React from 'react';
 import './globals.css';
-import Sidebar from '@/components/Sidebar';
-import TopBar from '@/components/TopBar';
-import CustomCursor from '@/components/CustomCursor';
-import Preloader from '@/components/Preloader';
-import AskOjasviChat from '@/components/AskOjasviChat';
+import AppShell from '@/components/AppShell';
+
+export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://ojasvikathuria.in'),
+  title: 'Ojasvi Kathuria | AI Product Manager & Builder',
+  description:
+    "AI Product Manager and Builder · VIT '27. Shipped StageConnect, FinAssist RAG, License Verification, CropSky ML. I find the problem first, then build the AI.",
+  icons: {
+    icon: '/favicon.svg'
+  },
+  openGraph: {
+    type: 'website',
+    title: 'Ojasvi Kathuria | AI Product Manager & Builder',
+    description:
+      "AI Product Manager and Builder · VIT '27. Shipped StageConnect, FinAssist RAG, License Automation. I find the problem first, then build the AI.",
+    images: ['/ojasvi.png']
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Ojasvi Kathuria | AI Product Manager & Builder',
+    description:
+      "AI Product Manager and Builder · VIT '27. Shipped StageConnect, FinAssist RAG, License Automation. I find the problem first, then build the AI.",
+    images: ['/ojasvi.png']
+  }
+};
 
 export default function RootLayout({
-  children,
+  children
 }: {
   children: React.ReactNode;
 }) {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-  const pathname = usePathname();
-  const isLandingPage = pathname === '/';
-
   return (
     <html lang="en" className="dark">
-      <head>
-        <title>Ojasvi | From problem to production</title>
-        <meta name="description" content="Founder of StageConnect · AI/ML builder · VIT '27. I find the problem first, then build the AI." />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-      </head>
       <body className="bg-[#0a0a0c] text-[#e3e3e3] antialiased selection:bg-blue-500/20 selection:text-white font-sans min-h-screen">
-        {/* Subtle Industrial Custom Cursor */}
-        <CustomCursor />
-
-        {isLandingPage ? (
-          // Layer A: The Depot Landing Yard (with first-load preloader)
-          <div className="min-h-screen w-full">
-            <Preloader />
-            {children}
-            <AskOjasviChat />
-          </div>
-        ) : (
-          // Layer B: The Studio (AI Studio dark workspace with left sidebar and top bar)
-          <div className="flex min-h-screen">
-            <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-            <div className="flex-1 flex flex-col min-w-0">
-              <TopBar onToggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
-              <main className="flex-1 p-4 md:p-8 max-w-7xl w-full mx-auto">
-                {children}
-              </main>
-            </div>
-            <AskOjasviChat />
-          </div>
-        )}
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );

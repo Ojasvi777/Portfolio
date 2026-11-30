@@ -142,15 +142,22 @@ export default function ContactPage() {
             </a>
 
             {/* Resume PDF */}
-            <div className="bg-[#18191b] p-4 rounded-xl border border-[#3c4043] space-y-1 sm:col-span-2">
-              <div className="flex items-center space-x-2 text-zinc-300 font-medium">
-                <FileText className="w-4 h-4 text-purple-400" />
-                <span>Resume PDF</span>
+            <a
+              href="/assets/Ojasvi_Resume_Google_APM_VITVellore.pdf"
+              download="Ojasvi_Resume_Google_APM_VITVellore.pdf"
+              className="bg-blue-600/20 hover:bg-blue-600/30 p-4 rounded-xl border border-blue-500/40 transition-colors flex items-center justify-between sm:col-span-2 group"
+            >
+              <div className="flex items-center space-x-2.5">
+                <FileText className="w-5 h-5 text-blue-400" />
+                <div>
+                  <div className="text-white font-semibold text-xs">Download Resume (PDF)</div>
+                  <div className="text-[10px] text-blue-300 font-mono">ATS-compliant · Single-page professional resume</div>
+                </div>
               </div>
-              <div>
-                <TodoBadge label="Upload your resume PDF to public/resume.pdf" />
-              </div>
-            </div>
+              <span className="px-3 py-1 rounded-md bg-blue-600 group-hover:bg-blue-500 text-white font-mono text-xs font-bold uppercase tracking-wider transition-colors">
+                Download PDF ↓
+              </span>
+            </a>
           </div>
         </div>
       </div>

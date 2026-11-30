@@ -12,12 +12,12 @@ interface EvidenceChipProps {
 }
 
 export default function EvidenceChip({ type, method, size = 'sm', cleanTooltip = false }: EvidenceChipProps) {
+  const [showTooltip, setShowTooltip] = useState(false);
+
   // Never render SELF-REPORTED chips anywhere on the site
   if (type === 'SELF-REPORTED' || (type as string) === 'self-reported') {
     return null;
   }
-
-  const [showTooltip, setShowTooltip] = useState(false);
 
   // Evidence colors
   const styles = {

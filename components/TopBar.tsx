@@ -7,11 +7,7 @@ import {
   Menu, 
   KeyRound, 
   Download, 
-  ExternalLink,
-  Layers,
-  Sparkles,
-  ArrowRight,
-  FileDown
+  ArrowRight
 } from 'lucide-react';
 import CommandPalette from '@/components/CommandPalette';
 import ContactApiKeyModal from '@/components/ContactApiKeyModal';
@@ -30,11 +26,6 @@ export default function TopBar({ onToggleSidebar }: TopBarProps) {
     window.addEventListener('open-command-palette', handleOpen);
     return () => window.removeEventListener('open-command-palette', handleOpen);
   }, []);
-
-  const handleDownloadResume = () => {
-    // Check if resume file exists or open contact modal
-    window.open('/studio/contact', '_self');
-  };
 
   return (
     <>
@@ -57,7 +48,7 @@ export default function TopBar({ onToggleSidebar }: TopBarProps) {
             <Search className="w-3.5 h-3.5 text-[#9aa0a6] absolute left-3 group-hover:text-blue-400 transition-colors pointer-events-none" />
             <span className="truncate">Search projects, cases, metrics...</span>
             <div className="ml-auto hidden sm:flex items-center gap-0.5">
-              <kbd className="px-1.5 py-0.2 rounded bg-zinc-800 text-[10px] font-mono text-zinc-400 border border-zinc-700">
+              <kbd className="px-1.5 py-0.5 rounded bg-zinc-800 text-[10px] font-mono text-zinc-400 border border-zinc-700">
                 ⌘K
               </kbd>
             </div>
@@ -66,15 +57,16 @@ export default function TopBar({ onToggleSidebar }: TopBarProps) {
 
         {/* Right: Studio Actions (AI Studio Layout Mapping) */}
         <div className="flex items-center space-x-2.5">
-          {/* Import Projects / Resume Download Button */}
-          <button
-            onClick={handleDownloadResume}
-            className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono text-zinc-300 hover:text-white bg-[#131314] hover:bg-[#282a2c] border border-[#3c4043] transition-colors"
-            title="Import projects / Download Resume"
+          {/* Resume Download Button (ATS-compliant PDF) */}
+          <a
+            href="/assets/Ojasvi_Resume_Google_APM_VITVellore.pdf"
+            download="Ojasvi_Resume_Google_APM_VITVellore.pdf"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-bold text-white bg-blue-600 hover:bg-blue-500 border border-blue-400/40 transition-colors shadow-sm cursor-pointer"
+            title="Download ATS-Friendly PDF Resume"
           >
-            <FileDown className="w-3.5 h-3.5 text-zinc-400" />
-            <span>Import Projects</span>
-          </button>
+            <Download className="w-3.5 h-3.5 text-white" />
+            <span>Resume (PDF)</span>
+          </a>
 
           {/* Home Link */}
           <Link
@@ -85,13 +77,13 @@ export default function TopBar({ onToggleSidebar }: TopBarProps) {
             <ArrowRight className="w-3 h-3 text-zinc-400" />
           </Link>
 
-          {/* 'Create API Key' Contact Button (AI Studio gag) */}
+          {/* Direct Contact Button */}
           <button
             onClick={() => setIsContactModalOpen(true)}
-            className="flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white transition-all shadow-md shadow-blue-500/20 cursor-pointer"
+            className="flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 border border-white/20 text-white transition-all cursor-pointer"
           >
-            <KeyRound className="w-3.5 h-3.5 text-white" />
-            <span>Create API key</span>
+            <KeyRound className="w-3.5 h-3.5 text-blue-400" />
+            <span>Connect</span>
           </button>
         </div>
       </header>

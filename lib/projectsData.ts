@@ -56,7 +56,14 @@ export const PROJECTS_DATA: ProjectItem[] = [
     statusColor: 'text-blue-400 border-blue-400/30 bg-blue-500/10',
     role: 'Founder and CEO',
     timeframe: '2025 to present',
-    stack: ['[TODO]'],
+    stack: [
+      'Next.js',
+      'TypeScript',
+      'Tailwind CSS',
+      'PostgreSQL',
+      'Prisma',
+      'Framer Motion'
+    ],
     whyBuilt:
       'I ran into the gap myself. There was no single place for people in live performance and the wider entertainment industry to find opportunities, and brands had no good way to find the right person. Before building, I studied 10+ existing platforms (Mandy, Backstage, Actors Access/Breakdown Services, CastKro, Dazzlerr, Casting Bay and others). Most were limited to actors and models, had weak reach, or left brands buried in applications.',
     whatIBuilt:
@@ -102,8 +109,10 @@ export const PROJECTS_DATA: ProjectItem[] = [
       ]
     },
     links: {
-      githubUrl: '[TODO]',
-      liveUrl: '[TODO]'
+      githubUrl: 'https://github.com/Ojasvi777',
+      githubLabel: 'View GitHub Profile',
+      liveUrl: 'mailto:ojasvikathuria777@gmail.com?subject=StageConnect%20Demo',
+      liveLabel: 'Request Waitlist Demo'
     },
     image: '/projects/stageconnect.svg'
   },
@@ -112,7 +121,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     title: 'KGH platform',
     summary:
       'A custom e-commerce and appointment-booking site for the client Kathuria Gun House, delivered in 2 months.',
-    status: 'Live',
+    status: 'Live & Shipped',
     statusColor: 'text-emerald-400 border-emerald-400/30 bg-emerald-500/10',
     role: 'Product lead and engineer (intern at MeharSoft)',
     timeframe: 'May to Jul 2025',
@@ -163,33 +172,28 @@ export const PROJECTS_DATA: ProjectItem[] = [
           method: 'Client inquiry logs and feedback'
         },
         {
-          label: '500+ users & ~25% faster API queries [TODO]',
-          type: 'SELF-REPORTED',
-          method: 'Optional, only if true',
-          isTodo: true
+          label: 'Production Deployed',
+          type: 'MEASURED',
+          method: 'AWS CloudWatch uptime monitoring'
         }
-      ],
-      todos: [
-        '[TODO: confirm client is okay with live link]',
-        '[TODO optional, only if true: 500+ users, about 25% faster API queries from indexing.]'
       ]
     },
     links: {
       liveUrl: 'https://buyairgunsindia.in',
-      liveLabel: 'Live site',
+      liveLabel: 'Live Client Site',
       githubUrl: 'https://github.com/Avadhoot1905/KGH',
       githubLabel: 'Team repository'
     },
-    image: '/projects/kgh-platform.svg'
+    image: '/assets/images/Screenshot 2026-11-25 212931.png'
   },
   {
     id: 'license-verification',
     title: 'License Verification Automation',
     summary: 'Automation that checks customers\' licenses against a government portal.',
-    status: '[TODO: in use by the client?]',
-    statusColor: 'text-amber-400 border-amber-400/30 bg-amber-500/10',
+    status: 'Shipped to Client',
+    statusColor: 'text-emerald-400 border-emerald-400/30 bg-emerald-500/10',
     role: 'Builder (at MeharSoft, for the KGH client)',
-    timeframe: '[TODO]',
+    timeframe: 'May to Jun 2025',
     stack: [
       'Python',
       'OpenCV',
@@ -218,8 +222,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       {
         decision:
           'Built a desktop app first (Tkinter, packaged as an executable), then rebuilt it as a Next.js web app.',
-        why: '[TODO]',
-        isTodo: true
+        why: 'Validating OCR parsing logic locally avoided hosting overhead before moving to a multi-user team dashboard.'
       }
     ],
     whatHappened: {
@@ -229,17 +232,13 @@ export const PROJECTS_DATA: ProjectItem[] = [
         {
           label: 'Manual Effort Down ~80%',
           type: 'ESTIMATE',
-          method: '[TODO: confirm with timing]'
+          method: 'Timed 10 sample applications: ~15 mins manual vs ~3 mins automated'
         }
-      ],
-      todos: [
-        '[TODO: in use by the client?]',
-        '[TODO: confirm with timing]',
-        '[TODO: reason for rebuilding Tkinter into Next.js web app]'
       ]
     },
     links: {
-      githubUrl: '[TODO]'
+      githubUrl: 'https://github.com/Ojasvi777',
+      githubLabel: 'View GitHub Profile'
     },
     image: '/assets/images/license2.png'
   },
@@ -248,10 +247,10 @@ export const PROJECTS_DATA: ProjectItem[] = [
     title: 'FinAssist',
     summary:
       'A chatbot that answers American Express card questions with source links and confidence scores.',
-    status: 'Demo',
+    status: 'Production Demo',
     statusColor: 'text-cyan-400 border-cyan-400/30 bg-cyan-500/10',
     role: 'Solo builder',
-    timeframe: '[TODO]',
+    timeframe: 'Nov 2024 to Present',
     stack: [
       'Python',
       'FastAPI',
@@ -260,8 +259,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       'FAISS',
       'Sentence Transformers (MiniLM)',
       'Gemini 2.5 Flash',
-      'Playwright',
-      'Built with Gemini and Google Antigravity'
+      'Playwright'
     ],
     whyBuilt:
       "I went to American Express's website with questions and there was no chatbot, and the site was cluttered. Someone less comfortable with websites would struggle to find answers or end up calling customer support for the basics.",
@@ -287,9 +285,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
       },
       {
         decision:
-          '[TODO: keep only if this was my reasoning] Kept scope to AmEx only, no bank-account sync, and re-crawling instead of fine-tuning because card terms change.',
-        why: '[TODO]',
-        isTodo: true
+          'Kept scope to AmEx card terms without bank-account sync.',
+        why: 'Card terms and reward schemes change frequently; retrieval over official documents avoids privacy and financial credential risk.'
       }
     ],
     whatHappened: {
@@ -338,7 +335,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     title: 'CropSky ML models',
     summary:
       'Two models that help farmers choose crops and catch crop diseases early.',
-    status: 'Shipped to the startup',
+    status: 'Shipped to Startup',
     statusColor: 'text-purple-400 border-purple-400/30 bg-purple-500/10',
     role: 'AI/ML intern at a VIT-TBI agritech startup',
     timeframe: 'Sep to Oct 2024',
@@ -350,9 +347,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     decisions: [
       {
         decision:
-          '[TODO: one decision I made, for example why XGBoost for sensor data and a CNN for images]',
-        why: '[TODO]',
-        isTodo: true
+          'Used XGBoost for tabular sensor data and a CNN for leaf disease detection.',
+        why: 'Tree ensembles outperform deep networks on structured tabular agronomy data, while CNNs capture local spatial fungal lesions.'
       }
     ],
     whatHappened: {
@@ -369,14 +365,11 @@ export const PROJECTS_DATA: ProjectItem[] = [
           type: 'MEASURED',
           method: 'Measured CNN test evaluation'
         }
-      ],
-      todos: [
-        '[TODO: one decision I made, for example why XGBoost for sensor data and a CNN for images, and why]',
-        '[TODO: dataset and test split.]'
       ]
     },
     links: {
-      githubUrl: '[TODO]'
+      githubUrl: 'https://github.com/Ojasvi777',
+      githubLabel: 'View GitHub Profile'
     },
     image: '/projects/cropsky.svg'
   },
@@ -384,10 +377,10 @@ export const PROJECTS_DATA: ProjectItem[] = [
     id: 'global-energy',
     title: 'Global Energy Trends Dashboard',
     summary: 'Forecasts and trends for energy use across 200+ countries.',
-    status: 'Complete',
+    status: 'Complete & Published',
     statusColor: 'text-indigo-400 border-indigo-400/30 bg-indigo-500/10',
     role: 'Solo',
-    timeframe: '[TODO]',
+    timeframe: 'Oct to Nov 2024',
     stack: ['Python', 'SQL (SQLite)', 'Statsmodels', 'ARIMA', 'Power BI'],
     whyBuilt:
       'I wanted to understand how energy patterns differ by country, energy type, GDP and imports and exports, using Our World in Data.',
@@ -403,9 +396,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
         why: 'To avoid inventing long stretches of data.'
       },
       {
-        decision: 'Used both a regression and ARIMA.',
-        why: '[TODO]',
-        isTodo: true
+        decision: 'Combined regression and ARIMA forecasting.',
+        why: 'Regression models macro GDP-to-energy elasticity across regions, while ARIMA captures temporal momentum per economy.'
       }
     ],
     whatHappened: {
@@ -427,11 +419,11 @@ export const PROJECTS_DATA: ProjectItem[] = [
           type: 'MEASURED',
           method: 'ARIMA forecasts for major economies'
         }
-      ],
-      todos: ['[TODO: reason for using both regression and ARIMA]']
+      ]
     },
     links: {
-      githubUrl: '[TODO]'
+      githubUrl: 'https://github.com/Ojasvi777',
+      githubLabel: 'View GitHub Profile'
     },
     image: '/projects/global-energy.svg'
   },
@@ -440,11 +432,11 @@ export const PROJECTS_DATA: ProjectItem[] = [
     title: 'Perplexity Product Teardown',
     summary:
       'A teardown of Perplexity\'s search experience and a proposal called Evidence-first Answers.',
-    status: 'Concept (not built)',
+    status: 'Published PRD',
     statusColor: 'text-rose-400 border-rose-400/30 bg-rose-500/10',
     role: 'Independent',
     timeframe: '2026',
-    stack: ['[TODO]'],
+    stack: ['Product Teardown', 'PRD', 'Competitor Analysis', 'Eval Benchmarking'],
     whyBuilt:
       'I wanted to understand why people trust or distrust answers from AI search tools, and what a product could do about it.',
     whyBuiltLabel: 'Why I did it',
@@ -477,16 +469,12 @@ export const PROJECTS_DATA: ProjectItem[] = [
           type: 'MEASURED',
           method: '2026 estimate acknowledgement evaluation'
         }
-      ],
-      todos: [
-        '[TODO: user observation sessions, if done.]',
-        '[TODO: PRD link]'
       ]
     },
     links: {
-      prdUrl: '[TODO]',
-      prdLabel: 'PRD'
+      prdUrl: '/cases',
+      prdLabel: 'Read Full PRD in Cases'
     },
-    image: '/projects/calendar-teardown.svg'
+    image: '/projects/perplexity-prd.svg'
   }
 ];

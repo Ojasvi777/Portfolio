@@ -118,7 +118,7 @@ export default function AskOjasviChat() {
       {/* Slide-over Drawer Panel */}
       {isOpen && (
         <div
-          className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-xs animate-in fade-in duration-200 select-none"
+          className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm select-none"
           onClick={() => setIsOpen(false)}
         >
           <div
@@ -134,7 +134,7 @@ export default function AskOjasviChat() {
                 <div>
                   <h3 className="text-sm font-bold text-white flex items-center gap-1.5">
                     <span>Ask Ojasvi</span>
-                    <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-emerald-950/70 border border-emerald-500/40 text-emerald-400">
+                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-950/70 border border-emerald-500/40 text-emerald-400">
                       GROUNDED
                     </span>
                   </h3>
@@ -182,8 +182,8 @@ export default function AskOjasviChat() {
                   <div
                     className={`max-w-[85%] rounded-xl p-3 space-y-1 ${
                       m.sender === 'user'
-                        ? 'bg-blue-600 text-white rounded-tr-xs'
-                        : 'bg-[#222427] border border-[#3c4043] text-zinc-200 rounded-tl-xs'
+                        ? 'bg-blue-600 text-white rounded-tr-sm'
+                        : 'bg-[#222427] border border-[#3c4043] text-zinc-200 rounded-tl-sm'
                     }`}
                   >
                     <p className="leading-relaxed whitespace-pre-wrap">{m.text}</p>

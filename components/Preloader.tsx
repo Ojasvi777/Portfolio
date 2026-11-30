@@ -14,11 +14,11 @@ export default function Preloader() {
       return;
     }
 
-    // Run entrance sequence: 2.2 seconds total
+    // Fast, responsive entrance: 600ms total
     const timer = setTimeout(() => {
       setLoading(false);
       sessionStorage.setItem('ojasvi_depot_preloader_seen', 'true');
-    }, 2200);
+    }, 600);
 
     return () => clearTimeout(timer);
   }, []);
@@ -29,98 +29,75 @@ export default function Preloader() {
         <motion.div
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.6, ease: 'easeInOut' }}
-          className="fixed inset-0 z-[99999] bg-[#0c51cf] flex flex-col justify-between items-center pointer-events-auto select-none overflow-hidden"
+          transition={{ duration: 0.35, ease: 'easeInOut' }}
+          onClick={() => setLoading(false)}
+          className="fixed inset-0 z-[99999] bg-[#070e1e] flex flex-col justify-between items-center pointer-events-auto select-none overflow-hidden cursor-pointer"
+          title="Click to skip"
         >
           {/* Top Crane Rail */}
-          <div className="relative w-full h-3 bg-gradient-to-b from-white via-slate-200 to-slate-400 border-b border-slate-400 shadow-md">
-            <div className="absolute top-0.5 inset-x-0 h-[1px] bg-slate-400/50" />
+          <div className="relative w-full h-3 bg-gradient-to-b from-slate-200 via-slate-400 to-slate-600 border-b border-slate-500 shadow-md">
+            <div className="absolute top-0.5 inset-x-0 h-[1px] bg-slate-300/50" />
           </div>
 
           {/* Crane & Container Descending Sequence */}
           <div className="relative flex-1 flex flex-col items-center justify-center">
-            {/* Trolley, Hoist & Container Assembly */}
             <motion.div
-              initial={{ y: -160, opacity: 0 }}
+              initial={{ y: -80, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{
-                duration: 1.1,
+                duration: 0.45,
                 ease: [0.16, 1, 0.3, 1]
               }}
               className="flex flex-col items-center"
             >
-              {/* White Trolley Carriage */}
-              <div className="relative w-16 h-8 bg-white rounded-xs border border-slate-300 shadow-xl flex items-center justify-center">
-                <div className="w-8 h-2 bg-slate-200 rounded-xs border border-slate-300" />
+              {/* Trolley Carriage */}
+              <div className="relative w-16 h-7 bg-white rounded-sm border border-slate-300 shadow-xl flex items-center justify-center">
+                <div className="w-8 h-2 bg-slate-200 rounded-sm border border-slate-300" />
               </div>
 
               {/* Hoist Arm */}
-              <div className="w-1.5 h-16 bg-white shadow-sm" />
+              <div className="w-1.5 h-12 bg-white shadow-sm" />
 
               {/* Spreader Claw */}
-              <div className="relative -mt-0.5 w-32 h-4 bg-white rounded-xs border border-slate-300 shadow-xl flex items-center justify-between px-1">
-                <div className="w-3 h-8 bg-white rounded-b border border-slate-300 -mb-6" />
+              <div className="relative -mt-0.5 w-32 h-3.5 bg-white rounded-sm border border-slate-300 shadow-xl flex items-center justify-between px-1">
+                <div className="w-3 h-6 bg-white rounded-b border border-slate-300 -mb-5" />
                 <div className="w-12 h-1 bg-blue-500 rounded-full" />
-                <div className="w-3 h-8 bg-white rounded-b border border-slate-300 -mb-6" />
+                <div className="w-3 h-6 bg-white rounded-b border border-slate-300 -mb-5" />
               </div>
 
               {/* The Name Container: "OJASVI" */}
               <motion.div
-                initial={{ scale: 0.9 }}
+                initial={{ scale: 0.95 }}
                 animate={{ scale: 1 }}
-                transition={{ duration: 0.8 }}
-                className="relative mt-1 w-52 md:w-64 h-32 md:h-36 rounded-sm shadow-2xl bg-[#be2e26] border border-white/20 flex flex-col items-center justify-center"
-                style={{
-                  backgroundImage: `
-                    repeating-linear-gradient(
-                      90deg,
-                      rgba(0, 0, 0, 0.35) 0px,
-                      rgba(0, 0, 0, 0.35) 4px,
-                      transparent 4px,
-                      transparent 12px,
-                      rgba(255, 255, 255, 0.15) 12px,
-                      rgba(255, 255, 255, 0.15) 14px
-                    ),
-                    linear-gradient(
-                      180deg,
-                      rgba(255, 255, 255, 0.2) 0%,
-                      transparent 25%,
-                      rgba(0, 0, 0, 0.45) 100%
-                    )
-                  `
-                }}
+                transition={{ duration: 0.4 }}
+                className="relative mt-1 w-56 md:w-64 h-28 md:h-32 rounded-sm shadow-2xl bg-[#b91c1c] border border-white/20 flex flex-col items-center justify-center"
               >
                 {/* ISO Corner Castings */}
-                <div className="absolute top-1 left-1 w-3 h-3 bg-slate-900 border border-white/30 rounded-xs" />
-                <div className="absolute top-1 right-1 w-3 h-3 bg-slate-900 border border-white/30 rounded-xs" />
-                <div className="absolute bottom-1 left-1 w-3 h-3 bg-slate-900 border border-white/30 rounded-xs" />
-                <div className="absolute bottom-1 right-1 w-3 h-3 bg-slate-900 border border-white/30 rounded-xs" />
+                <div className="absolute top-1 left-1 w-3 h-3 bg-slate-950 border border-white/30 rounded-sm" />
+                <div className="absolute top-1 right-1 w-3 h-3 bg-slate-950 border border-white/30 rounded-sm" />
+                <div className="absolute bottom-1 left-1 w-3 h-3 bg-slate-950 border border-white/30 rounded-sm" />
+                <div className="absolute bottom-1 right-1 w-3 h-3 bg-slate-950 border border-white/30 rounded-sm" />
 
                 {/* Stencil Name Typography */}
                 <div className="relative z-10 text-center">
-                  <span className="font-mono font-black text-3xl md:text-4xl tracking-widest text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] uppercase">
-                    OJASVI
+                  <span className="font-mono font-black text-2xl md:text-3xl tracking-widest text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] uppercase">
+                    OJASVI KATHURIA
                   </span>
-                  <div className="text-[10px] font-mono tracking-widest text-white/80 uppercase mt-1">
-                    CONTAINER NO. 01 · DEPOT 2026
+                  <div className="text-[10px] font-mono tracking-widest text-white/80 uppercase mt-0.5">
+                    PRODUCT &amp; AI SYSTEMS · 2026
                   </div>
                 </div>
 
                 {/* Ground Touchdown Shadow */}
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.6 }}
-                  animate={{ opacity: 0.6, scale: 1 }}
-                  transition={{ delay: 0.7, duration: 0.5 }}
-                  className="absolute -bottom-4 inset-x-4 h-3 bg-black/60 blur-md rounded-full"
-                />
+                <div className="absolute -bottom-3 inset-x-4 h-2.5 bg-black/60 blur-md rounded-full" />
               </motion.div>
             </motion.div>
           </div>
 
           {/* Bottom Dock Status Line */}
-          <div className="pb-8 text-center">
-            <span className="text-xs font-mono text-white/80 tracking-widest uppercase animate-pulse">
-              HOISTING CARGO MANIFEST // INITIALIZING THE DEPOT
+          <div className="pb-6 text-center">
+            <span className="text-[11px] font-mono text-slate-400 tracking-wider uppercase">
+              Click anywhere to enter depot
             </span>
           </div>
         </motion.div>

@@ -39,8 +39,8 @@ export const CONTAINERS_DATA: ContainerItem[] = [
     splitLabel: ['LEADER', 'SHIP'],
     manifestTab: 'leadership',
     ctaLabel: 'Explore Leadership & Awards',
-    color: '#d32f2f', // Vermilion Red
-    colorDark: '#9a1a1a',
+    color: '#b91c1c', // Deep Industrial Red
+    colorDark: '#7f1d1d',
     dockLeft: 14,
     dockTop: 47,
     angle: -11,
@@ -56,7 +56,7 @@ export const CONTAINERS_DATA: ContainerItem[] = [
       'Club Leadership'
     ],
     description:
-      'Represented and competed at India\'s premier national fests including NIT Trichy, IIT Madras, IIM Bangalore, and IIT Bombay. Won multiple national accolades across acting, dramatics, and modelling competitions while leading college clubs and hackathon teams.',
+      'Represented and competed at India\'s premier national collegiate fests including NIT Trichy, IIT Madras, IIM Bangalore, and IIT Bombay. Won multiple national accolades across acting, dramatics, and modelling competitions while leading college clubs and hackathon teams.',
     evidenceChips: [
       {
         label: 'NIT Trichy & IIT Trophies',
@@ -70,8 +70,8 @@ export const CONTAINERS_DATA: ContainerItem[] = [
       }
     ],
     images: [
-      { src: '/projects/leadership-awards.svg', caption: 'National Fest Accolades · NIT Trichy, IIT Madras, IIM-B, IIT Bombay' },
-      { src: '/projects/stageconnect.svg', caption: 'Club & Team Leadership' }
+      { src: '/ojasvi.png', caption: 'Ojasvi Kathuria · Leadership & Public Presentation' },
+      { src: '/projects/leadership-awards.svg', caption: 'National Fest Accolades · NIT Trichy, IIT Madras, IIM-B, IIT Bombay' }
     ]
   },
   {
@@ -81,56 +81,52 @@ export const CONTAINERS_DATA: ContainerItem[] = [
     splitLabel: ['THE', 'WORK'],
     manifestTab: 'work',
     ctaLabel: 'Inspect All 7 Projects',
-    color: '#e65100', // Terracotta Orange
-    colorDark: '#a33900',
+    color: '#c2410c', // Industrial Terracotta Orange
+    colorDark: '#7c2d12',
     dockLeft: 4,
     dockTop: 67,
     angle: -6,
     trolleyPercent: 11,
     clawHeightVh: 59,
-    headline: 'The Work · 7 Projects & Models.',
+    headline: 'The Work · 7 Shipped Systems & Models.',
     tags: [
+      'FinAssist RAG',
       'StageConnect',
       'KGH Platform',
       'License Automation',
-      'FinAssist',
       'CropSky ML',
-      'Travel Concierge',
-      'Energy Dashboard',
-      'Perplexity Teardown'
+      'Global Energy Trends',
+      'Perplexity PRD'
     ],
     description:
-      '7 products, platforms, data models, and teardowns. Built from scratch with real users, clear architecture trade-offs, and empirical outcomes.',
+      '7 products, production platforms, machine learning models, and teardowns. Built from scratch with real users, documented architecture trade-offs, and empirical outcomes.',
     evidenceChips: [
       {
-        label: '~500 Waitlist',
-        type: 'SELF-REPORTED',
-        method: 'Waitlist database export'
+        label: 'Precision@4 95%',
+        type: 'MEASURED',
+        method: 'Automated 12-question benchmark'
       },
       {
         label: '2-Month Delivery',
         type: 'SELF-REPORTED',
-        method: 'Client sign-off records'
+        method: 'Client contract & delivery milestones'
       },
       {
         label: '~80% Less Toil',
         type: 'ESTIMATE',
-        method: 'Operator time savings audit'
+        method: 'Timed 10 sample applications vs manual verification'
       }
     ],
     images: [
       { src: '/assets/images/finassist1.png', caption: 'FinAssist · AMEX Card Spend & Points Optimizer' },
+      { src: '/assets/images/Screenshot 2026-11-25 212931.png', caption: 'KGH Platform · Live Storefront (buyairgunsindia.in)' },
       { src: '/assets/images/finassist4.png', caption: 'FinAssist · End-to-End RAG Pipeline Architecture' },
       { src: '/assets/images/finassist2.png', caption: 'FinAssist · Grounded Chat & FAISS Context Cache' },
       { src: '/assets/images/finassist3.png', caption: 'FinAssist · Verified Benefits Retrieval & Citations' },
       { src: '/assets/images/license2.png', caption: 'License Automation · Smart Form III & DL OCR Engine' },
-      { src: '/assets/images/license1.png', caption: 'License Automation · Order Verification' },
       { src: '/assets/images/travel2.png', caption: 'Travel Concierge · Multi-Agent Routing Console' },
       { src: '/assets/images/travel1.png', caption: 'Travel Concierge · Dynamic Timeline & Itinerary' },
-      { src: '/assets/images/travel3.png', caption: 'Travel Concierge · Autonomous Trip Planner' },
-      { src: '/projects/stageconnect.svg', caption: 'StageConnect · 500+ Waitlist Marketplace' },
-      { src: '/projects/kgh-platform.svg', caption: 'KGH Platform · 2-Month Delivery' },
-      { src: '/projects/cropsky.svg', caption: 'CropSky · 94.24% Crop ML & Disease Model' }
+      { src: '/assets/images/travel3.png', caption: 'Travel Concierge · Autonomous Trip Planner' }
     ]
   },
   {
@@ -140,8 +136,8 @@ export const CONTAINERS_DATA: ContainerItem[] = [
     splitLabel: ['ABOUT', 'ME'],
     manifestTab: 'about',
     ctaLabel: 'Read Full Bio & Certifications',
-    color: '#1565c0', // Deep Cobalt Blue
-    colorDark: '#0d3c75',
+    color: '#1d4ed8', // Deep Royal Blue
+    colorDark: '#1e3a8a',
     dockLeft: 23,
     dockTop: 72,
     angle: 3,
@@ -156,7 +152,7 @@ export const CONTAINERS_DATA: ContainerItem[] = [
       'Product Thinker'
     ],
     description:
-      'Final-year CS and Business Systems student at VIT Vellore. Certified in AWS AI, Deep Learning (A-Z) by Udemy, and Microsoft PowerBI. Combining deep technical fluency with customer discovery and product prioritization.',
+      'Final-year CS and Business Systems student at VIT Vellore (CGPA 8.88/10). Certified in AWS AI, Deep Learning (A-Z) by Udemy, and Microsoft PowerBI. Combining deep technical fluency with customer discovery and product prioritization.',
     evidenceChips: [
       {
         label: 'VIT Vellore May 2027',
@@ -180,8 +176,8 @@ export const CONTAINERS_DATA: ContainerItem[] = [
       }
     ],
     images: [
-      { src: '/projects/about-credentials.svg', caption: 'Academic & AI Certifications · VIT Vellore 2027' },
-      { src: '/projects/stageconnect.svg', caption: 'Product & Tech Leadership' }
+      { src: '/ojasvi.png', caption: 'Ojasvi Kathuria · VIT Vellore 2027' },
+      { src: '/projects/about-credentials.svg', caption: 'Academic & AI Certifications · Technical Fluency' }
     ]
   },
   {
@@ -190,9 +186,9 @@ export const CONTAINERS_DATA: ContainerItem[] = [
     label: 'SAY HELLO',
     splitLabel: ['SAY', 'HELLO'],
     manifestTab: 'contact',
-    ctaLabel: 'Generate API Key & Connect',
-    color: '#1e40af', // Centered Royal Blue
-    colorDark: '#13286b',
+    ctaLabel: 'Direct Connect & Resume',
+    color: '#0284c7', // Sky Cobalt
+    colorDark: '#0369a1',
     dockLeft: 37,
     dockTop: 49,
     angle: -2,
@@ -202,22 +198,27 @@ export const CONTAINERS_DATA: ContainerItem[] = [
     highlightWord: 'Ojasvi.',
     tags: [
       'ojasvikathuria777@gmail.com',
+      '+91 9779918777',
       'LinkedIn',
       'GitHub',
-      'Direct Connect',
       'VIT Vellore'
     ],
     description:
-      'I find the problem first. Then I build the AI. I turn messy user problems into shipped AI products. Generate an API key to unlock my direct contact channels.',
+      'I find the problem first. Then I build the AI. I turn messy user problems into shipped AI products. Reach out directly for product management opportunities, engineering roles, or collaborations.',
     evidenceChips: [
       {
         label: 'Final-Year Student',
         type: 'MEASURED',
         method: 'VIT Vellore 2023-2027 enrollment'
+      },
+      {
+        label: 'CGPA 8.88 / 10',
+        type: 'MEASURED',
+        method: 'University academic transcript'
       }
     ],
     images: [
-      { src: '/ojasvi.png', caption: 'Ojasvi Kathuria · Connect' }
+      { src: '/ojasvi.png', caption: 'Ojasvi Kathuria · AI Product Manager & Builder' }
     ]
   },
   {
@@ -227,8 +228,8 @@ export const CONTAINERS_DATA: ContainerItem[] = [
     splitLabel: ['PM', 'WORK'],
     manifestTab: 'cases',
     ctaLabel: 'Open PRDs & Teardowns',
-    color: '#c62828', // Crimson Red
-    colorDark: '#8e1b1b',
+    color: '#be123c', // Deep Crimson Rose
+    colorDark: '#881337',
     dockLeft: 60,
     dockTop: 51,
     angle: 18,
@@ -256,10 +257,11 @@ export const CONTAINERS_DATA: ContainerItem[] = [
       }
     ],
     images: [
+      { src: '/projects/perplexity-prd.svg', caption: 'Perplexity AI · Evidence-First Answers PRD' },
       { src: '/projects/calendar-teardown.svg', caption: 'Google Calendar PRD & Teardown' },
-      { src: '/assets/images/finassist2.png', caption: 'Trading 200 ms for Trust · FAISS Filter' },
-      { src: '/projects/kgh-platform.svg', caption: 'The Rs 500 Appointment Fee' },
-      { src: '/projects/stageconnect.svg', caption: 'Why StageConnect Pivoted' }
+      { src: '/assets/images/finassist2.png', caption: 'Trading 200 ms for Trust · FAISS Confidence Filter' },
+      { src: '/assets/images/license2.png', caption: 'License Automation · Toil Reduction Decision' },
+      { src: '/assets/images/Screenshot 2026-11-25 212931.png', caption: 'Kathuria Gun House · The Rs 500 Appointment Fee Decision' }
     ]
   },
   {
@@ -269,8 +271,8 @@ export const CONTAINERS_DATA: ContainerItem[] = [
     splitLabel: ['PRO', 'CESS'],
     manifestTab: 'observe',
     ctaLabel: 'Audit Verified Metrics & Evals',
-    color: '#f59e0b', // Golden Amber
-    colorDark: '#a16207',
+    color: '#d97706', // Industrial Warm Amber
+    colorDark: '#92400e',
     dockLeft: 48,
     dockTop: 68,
     angle: -3,
@@ -299,7 +301,8 @@ export const CONTAINERS_DATA: ContainerItem[] = [
     ],
     images: [
       { src: '/assets/images/license2.png', caption: 'Toil Automation Discovery · OCR Engine' },
-      { src: '/projects/cropsky.svg', caption: 'Model Evaluation · CropSky 94.24%' }
+      { src: '/assets/images/finassist4.png', caption: 'RAG Architecture & Latency vs Trust Trade-off' },
+      { src: '/projects/cropsky.svg', caption: 'Model Evaluation · CropSky 94.24% Accuracy' }
     ]
   },
   {
@@ -309,8 +312,8 @@ export const CONTAINERS_DATA: ContainerItem[] = [
     splitLabel: ['TOOL', 'KIT'],
     manifestTab: 'work',
     ctaLabel: 'Inspect Technical Stack',
-    color: '#78909c', // Slate Cargo Gray
-    colorDark: '#455a64',
+    color: '#475569', // Slate Industrial Gray
+    colorDark: '#334155',
     dockLeft: 73,
     dockTop: 67,
     angle: 5,
@@ -339,8 +342,9 @@ export const CONTAINERS_DATA: ContainerItem[] = [
       }
     ],
     images: [
-      { src: '/assets/images/license2.png', caption: 'Automation & OCR Pipeline' },
-      { src: '/assets/images/finassist4.png', caption: 'FAISS Vector Pipeline' }
+      { src: '/assets/images/license2.png', caption: 'Automation & OCR Pipeline · Python & OpenCV' },
+      { src: '/assets/images/finassist4.png', caption: 'FAISS Vector Pipeline & RAG System' },
+      { src: '/assets/images/travel2.png', caption: 'Multi-Agent Python Routing Engine' }
     ]
   }
 ];

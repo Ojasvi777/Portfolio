@@ -1,0 +1,114 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 2640 >>
+stream
+BT
+/F2 18 Tf
+50 740 Td
+(OJASVI KATHURIA) Tj
+/F2 10 Tf
+0 -16 Td
+(AI Product Manager & Builder | VIT Vellore 2027) Tj
+/F1 9 Tf
+0 -14 Td
+(Email: ojasvikathuria777@gmail.com   Phone: +91 9779918777   Location: Vellore, India) Tj
+0 -13 Td
+(LinkedIn: linkedin.com/in/ojasvi-kathuria-2a8932299   GitHub: github.com/Ojasvi777) Tj
+/F2 11 Tf
+0 -22 Td
+(EDUCATION & CERTIFICATIONS) Tj
+/F1 9 Tf
+0 -14 Td
+(Vellore Institute of Technology (VIT) - B.Tech Computer Science & Business Systems (2023 - 2027) | CGPA: 8.88/10) Tj
+0 -12 Td
+(AWS Certified AI Practitioner | Deep Learning (A-Z) Udemy | Microsoft PowerBI Certified) Tj
+/F2 11 Tf
+0 -20 Td
+(EXPERIENCE) Tj
+/F2 9.5 Tf
+0 -14 Td
+(Founder & CEO - StageConnect (2025 - Present)) Tj
+/F1 8.5 Tf
+0 -12 Td
+(- Built live-performance talent marketplace connecting performers with brands, agencies, and theatre groups.) Tj
+0 -11 Td
+(- Conducted 325+ user discovery interviews; scaled pre-launch waitlist to ~500 performers with 25-30 confirmed brands.) Tj
+/F2 9.5 Tf
+0 -15 Td
+(Product Lead & Software Engineer Intern - MeharSoft Technologies (May 2025 - Jul 2025)) Tj
+/F1 8.5 Tf
+0 -12 Td
+(- Delivered custom e-commerce and appointment booking platform (KGH) within 2-month client deadline on AWS & Next.js.) Tj
+0 -11 Td
+(- Introduced Rs 500 appointment fee credited against purchase, reducing no-purchase inquiry calls and increasing sales intent.) Tj
+0 -11 Td
+(- Built License Verification OCR automation using OpenCV and Tesseract, reducing manual verification toil by ~80%.) Tj
+/F2 9.5 Tf
+0 -15 Td
+(AI/ML Intern - Agritech Startup (CropSky) (VIT-TBI)) Tj
+/F1 8.5 Tf
+0 -12 Td
+(- Developed XGBoost crop recommendation model achieving 94.24% accuracy on multi-spectral sensor data.) Tj
+0 -11 Td
+(- Developed CNN plant disease detection model achieving 92.6% accuracy on leaf image benchmark test sets.) Tj
+/F2 11 Tf
+0 -20 Td
+(FEATURED AI PROJECTS) Tj
+/F2 9.5 Tf
+0 -14 Td
+(FinAssist - Grounded Financial RAG Assistant (FastAPI, React, FAISS, Gemini Flash)) Tj
+/F1 8.5 Tf
+0 -12 Td
+(- Built RAG architecture on American Express card terms with Monte Carlo dropout confidence filter.) Tj
+0 -11 Td
+(- Benchmarked at 95% Precision@4, 1.0 MRR, 90% Faithfulness, and 82% Answer Correctness.) Tj
+/F2 9.5 Tf
+0 -15 Td
+(Global Energy Trends & Forecasting (Python, SQL, Statsmodels, ARIMA, PowerBI)) Tj
+/F1 8.5 Tf
+0 -12 Td
+(- Cleaned 10K+ country records (1965-2023); modeled regression (R2 ~0.87) and ARIMA forecasting (mean MAPE ~6.5%).) Tj
+0 -11 Td
+(- Exported 11 clean datasets to interactive Microsoft PowerBI executive intelligence dashboards.) Tj
+/F2 11 Tf
+0 -20 Td
+(TECHNICAL SKILLS & TOOLKIT) Tj
+/F1 8.5 Tf
+0 -13 Td
+(Languages & Frameworks: Python, TypeScript, Next.js, React, Node.js, FastAPI, PostgreSQL, SQL, Prisma) Tj
+0 -11 Td
+(AI, ML & Data: RAG (FAISS), Gemini API, PyTorch, Scikit-learn, XGBoost, CNNs, OpenCV, Tesseract OCR, DAX) Tj
+0 -11 Td
+(Cloud & Developer Tools: AWS (EC2, Lambda, CloudWatch), Docker, PowerBI, Git, REST APIs) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000244 00000 n 
+0000000318 00000 n 
+0000000397 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3110
+%%EOF

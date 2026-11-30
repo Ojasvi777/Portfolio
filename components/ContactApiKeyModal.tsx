@@ -115,6 +115,24 @@ export default function ContactApiKeyModal({ isOpen, onClose }: ContactApiKeyMod
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              {/* Resume Download Card */}
+              <a
+                href="/assets/Ojasvi_Resume_Google_APM_VITVellore.pdf"
+                download="Ojasvi_Resume_Google_APM_VITVellore.pdf"
+                className="col-span-1 sm:col-span-2 p-3 rounded-xl bg-blue-600/20 border border-blue-500/40 hover:bg-blue-600/30 transition-all flex items-center justify-between group"
+              >
+                <div className="flex items-center space-x-2">
+                  <FileText className="w-4 h-4 text-blue-400" />
+                  <div>
+                    <div className="text-white font-semibold text-xs">Official Resume (PDF)</div>
+                    <div className="text-[10px] text-blue-300 font-mono">ATS-compliant · Download single-page PDF</div>
+                  </div>
+                </div>
+                <span className="text-[11px] font-mono text-white bg-blue-600 px-2 py-0.5 rounded font-bold group-hover:bg-blue-500 transition-colors">
+                  Download ↓
+                </span>
+              </a>
+
               {/* Email */}
               <a
                 href="mailto:ojasvikathuria777@gmail.com"

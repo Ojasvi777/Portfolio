@@ -27,7 +27,7 @@ export default function ProjectDetailPage({ params }: ProjectPageProps) {
   const project = PROJECTS_DATA.find((p) => p.id === params.slug);
 
   if (!project) {
-    notFound();
+    return notFound();
   }
 
   return (
@@ -35,11 +35,11 @@ export default function ProjectDetailPage({ params }: ProjectPageProps) {
       {/* Top back navigation */}
       <div>
         <Link
-          href="/"
+          href="/studio/work"
           className="inline-flex items-center space-x-1.5 text-xs text-[#9aa0a6] hover:text-white transition-colors py-1 font-mono"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to Cargo Yard // The Work</span>
+          <span>Back to The Work</span>
         </Link>
       </div>
 
@@ -252,6 +252,14 @@ export default function ProjectDetailPage({ params }: ProjectPageProps) {
           {project.links.liveUrl && (
             project.links.liveUrl === '[TODO]' ? (
               <TodoBadge label="Live site [TODO]" />
+            ) : project.links.liveUrl.startsWith('mailto:') ? (
+              <a
+                href={project.links.liveUrl}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-mono text-xs font-semibold shadow transition-all hover:scale-[1.02]"
+              >
+                <ExternalLink className="w-4 h-4" />
+                <span>{project.links.liveLabel || 'Live site'}</span>
+              </a>
             ) : (
               <a
                 href={project.links.liveUrl}
@@ -269,6 +277,14 @@ export default function ProjectDetailPage({ params }: ProjectPageProps) {
           {project.links.prdUrl && (
             project.links.prdUrl === '[TODO]' ? (
               <TodoBadge label="PRD [TODO]" />
+            ) : project.links.prdUrl.startsWith('/') ? (
+              <Link
+                href={project.links.prdUrl}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-mono text-xs font-semibold shadow transition-all hover:scale-[1.02]"
+              >
+                <FileText className="w-4 h-4" />
+                <span>{project.links.prdLabel || 'PRD'}</span>
+              </Link>
             ) : (
               <a
                 href={project.links.prdUrl}

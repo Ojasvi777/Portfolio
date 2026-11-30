@@ -297,6 +297,37 @@ export default function CasesReader() {
   const [activeSection, setActiveSection] = useState<string>('case-1');
   const [flippedCards, setFlippedCards] = useState<Record<string, boolean>>({});
 
+  // Sync URL hash (#decision-log or #case-1..6 / #prd-calendar) with active tab & scroll target
+  useEffect(() => {
+    const applyHash = () => {
+      const hash = window.location.hash.replace('#', '');
+      if (!hash) {
+        setActiveTab('reader');
+        return;
+      }
+      if (hash === 'decision-log') {
+        setActiveTab('decision-log');
+        return;
+      }
+      setActiveTab('reader');
+      setActiveSection(hash);
+      setTimeout(() => {
+        const el = document.getElementById(hash);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 60);
+    };
+
+    applyHash();
+    window.addEventListener('hashchange', applyHash);
+    window.addEventListener('popstate', applyHash);
+    return () => {
+      window.removeEventListener('hashchange', applyHash);
+      window.removeEventListener('popstate', applyHash);
+    };
+  }, []);
+
   // Active TOC section observer
   useEffect(() => {
     if (activeTab !== 'reader') return;

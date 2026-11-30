@@ -169,7 +169,7 @@ export default function DepotManifestModal({
                 <Icon className="w-3.5 h-3.5" />
                 <span>{tab.label}</span>
                 <span
-                  className={`text-[10px] px-1.5 py-0.2 rounded ${
+                  className={`text-[10px] px-1.5 py-0.5 rounded ${
                     isActive ? 'bg-black/25 text-blue-100' : 'text-blue-300/60'
                   }`}
                 >
@@ -511,6 +511,14 @@ export default function DepotManifestModal({
                       {selectedProject.links.liveUrl && (
                         selectedProject.links.liveUrl === '[TODO]' ? (
                           <TodoBadge label="Live site [TODO]" />
+                        ) : selectedProject.links.liveUrl.startsWith('mailto:') ? (
+                          <a
+                            href={selectedProject.links.liveUrl}
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-mono text-xs font-semibold shadow transition-all hover:scale-[1.02]"
+                          >
+                            <ExternalLink className="w-4 h-4" />
+                            <span>{selectedProject.links.liveLabel || 'Live site'}</span>
+                          </a>
                         ) : (
                           <a
                             href={selectedProject.links.liveUrl}
@@ -528,6 +536,18 @@ export default function DepotManifestModal({
                       {selectedProject.links.prdUrl && (
                         selectedProject.links.prdUrl === '[TODO]' ? (
                           <TodoBadge label="PRD [TODO]" />
+                        ) : selectedProject.links.prdUrl.startsWith('/') ? (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setSelectedProjectId(null);
+                              setActiveTab('cases');
+                            }}
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-mono text-xs font-semibold shadow transition-all hover:scale-[1.02] cursor-pointer"
+                          >
+                            <FileText className="w-4 h-4" />
+                            <span>{selectedProject.links.prdLabel || 'PRD'}</span>
+                          </button>
                         ) : (
                           <a
                             href={selectedProject.links.prdUrl}
@@ -980,38 +1000,115 @@ export default function DepotManifestModal({
                   Hi, I&apos;m Ojasvi · Let&apos;s Connect
                 </h3>
                 <p className="text-xs text-slate-300">
-                  I find the problem first. Then I build the AI. Generate an API key below to unlock direct communication channels and resume download.
+                  I find the problem first. Then I build the AI. Reach out directly for product management opportunities, engineering roles, or collaborative builds.
                 </p>
               </div>
 
-              {!apiKeyGenerated ? (
-                <div className="p-6 rounded-xl bg-white/5 border border-white/15 text-center space-y-4">
-                  <div className="w-12 h-12 mx-auto rounded-full bg-blue-600/20 border border-blue-400/30 flex items-center justify-center text-blue-400">
-                    <KeyRound className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-white text-base">Generate Direct Access Key</h4>
-                    <p className="text-xs text-slate-400 mt-1">
-                      Mimics AI Studio API key provisioning to access verified contact endpoints.
-                    </p>
-                  </div>
-                  <button
-                    onClick={handleGenerateKey}
-                    disabled={isGeneratingKey}
-                    className="px-6 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-mono text-xs font-bold uppercase tracking-wider transition-all shadow-lg cursor-pointer"
+              {/* Direct Recruiter Channels (Immediate Access) */}
+              <div className="space-y-3">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <a
+                    href="mailto:ojasvikathuria777@gmail.com"
+                    className="p-3.5 rounded-xl bg-white/5 border border-white/10 hover:border-blue-400/50 flex items-center gap-3 transition-colors text-white group"
                   >
-                    {isGeneratingKey ? 'Generating Key...' : 'Create API Key'}
-                  </button>
+                    <Mail className="w-4 h-4 text-blue-400 group-hover:scale-110 transition-transform" />
+                    <div>
+                      <div className="text-[10px] font-mono text-slate-400 uppercase">Direct Email</div>
+                      <div className="text-xs font-bold truncate">ojasvikathuria777@gmail.com</div>
+                    </div>
+                  </a>
+
+                  <a
+                    href="tel:+919779918777"
+                    className="p-3.5 rounded-xl bg-white/5 border border-white/10 hover:border-emerald-400/50 flex items-center gap-3 transition-colors text-white group"
+                  >
+                    <div className="w-4 h-4 text-emerald-400 font-bold text-xs flex items-center justify-center">☎</div>
+                    <div>
+                      <div className="text-[10px] font-mono text-slate-400 uppercase">Phone &amp; WhatsApp</div>
+                      <div className="text-xs font-bold truncate">+91 9779918777</div>
+                    </div>
+                  </a>
+
+                  <a
+                    href="https://linkedin.com/in/ojasvi-kathuria-2a8932299"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-3.5 rounded-xl bg-white/5 border border-white/10 hover:border-blue-400/50 flex items-center gap-3 transition-colors text-white group"
+                  >
+                    <Linkedin className="w-4 h-4 text-blue-400 group-hover:scale-110 transition-transform" />
+                    <div>
+                      <div className="text-[10px] font-mono text-slate-400 uppercase">LinkedIn</div>
+                      <div className="text-xs font-bold truncate">in/ojasvi-kathuria-2a8932299</div>
+                    </div>
+                  </a>
+
+                  <a
+                    href="https://github.com/Ojasvi777"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-3.5 rounded-xl bg-white/5 border border-white/10 hover:border-blue-400/50 flex items-center gap-3 transition-colors text-white group"
+                  >
+                    <Github className="w-4 h-4 text-blue-400 group-hover:scale-110 transition-transform" />
+                    <div>
+                      <div className="text-[10px] font-mono text-slate-400 uppercase">GitHub</div>
+                      <div className="text-xs font-bold truncate">github.com/Ojasvi777</div>
+                    </div>
+                  </a>
                 </div>
-              ) : (
-                <div className="space-y-4 animate-in fade-in duration-300">
-                  {/* Provisioned Key */}
-                  <div className="p-4 rounded-xl bg-black/40 border border-emerald-500/40 space-y-2">
+
+                {/* Primary ATS Resume Download Button */}
+                <a
+                  href="/assets/Ojasvi_Resume_Google_APM_VITVellore.pdf"
+                  download="Ojasvi_Resume_Google_APM_VITVellore.pdf"
+                  className="w-full p-4 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 border border-blue-400/40 flex items-center justify-between text-white transition-all shadow-lg group cursor-pointer"
+                >
+                  <div className="flex items-center gap-3">
+                    <FileText className="w-5 h-5 text-white" />
+                    <div>
+                      <div className="text-xs font-bold">Download Official Resume (PDF)</div>
+                      <div className="text-[10px] font-mono text-blue-100">
+                        ATS-Compliant · AI Product Manager &amp; Builder · 2026
+                      </div>
+                    </div>
+                  </div>
+                  <div className="px-3 py-1 rounded-md bg-white/20 text-xs font-mono font-bold uppercase tracking-wider group-hover:bg-white group-hover:text-blue-700 transition-all">
+                    Download PDF ↓
+                  </div>
+                </a>
+              </div>
+
+              {/* Developer API Key Protocol (Interactive Easter Egg) */}
+              <div className="p-4 rounded-xl bg-black/40 border border-white/10 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <KeyRound className="w-4 h-4 text-emerald-400" />
+                    <span className="text-xs font-mono font-bold text-white uppercase tracking-wider">
+                      Developer Session Protocol
+                    </span>
+                  </div>
+                  <span className="text-[10px] font-mono text-slate-400">REST API v1</span>
+                </div>
+
+                {!apiKeyGenerated ? (
+                  <div className="flex items-center justify-between gap-3 pt-1">
+                    <p className="text-xs text-slate-400">
+                      Provision a mock developer access token to test API endpoints.
+                    </p>
+                    <button
+                      onClick={handleGenerateKey}
+                      disabled={isGeneratingKey}
+                      className="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-mono text-xs font-semibold transition-all border border-white/20 cursor-pointer flex-shrink-0"
+                    >
+                      {isGeneratingKey ? 'Generating...' : 'Generate API Key'}
+                    </button>
+                  </div>
+                ) : (
+                  <div className="space-y-2 pt-1 animate-in fade-in duration-300">
                     <div className="flex items-center justify-between text-xs text-emerald-400 font-mono">
                       <span>KEY PROVISIONED // FREE TIER ACTIVE</span>
                       <button
                         onClick={handleCopyKey}
-                        className="flex items-center gap-1 text-slate-300 hover:text-white"
+                        className="flex items-center gap-1 text-slate-300 hover:text-white cursor-pointer"
                       >
                         {copiedKey ? (
                           <Check className="w-3.5 h-3.5 text-emerald-400" />
@@ -1025,60 +1122,8 @@ export default function DepotManifestModal({
                       {fakeKey}
                     </div>
                   </div>
-
-                  {/* Direct Channels */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <a
-                      href="mailto:ojasvikathuria777@gmail.com"
-                      className="p-3.5 rounded-xl bg-white/5 border border-white/10 hover:border-blue-400/50 flex items-center gap-3 transition-colors text-white"
-                    >
-                      <Mail className="w-4 h-4 text-blue-400" />
-                      <div>
-                        <div className="text-[10px] font-mono text-slate-400 uppercase">Direct Email</div>
-                        <div className="text-xs font-bold truncate">ojasvikathuria777@gmail.com</div>
-                      </div>
-                    </a>
-
-                    <a
-                      href="https://linkedin.com/in/ojasvi-kathuria-2a8932299"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-3.5 rounded-xl bg-white/5 border border-white/10 hover:border-blue-400/50 flex items-center gap-3 transition-colors text-white"
-                    >
-                      <Linkedin className="w-4 h-4 text-blue-400" />
-                      <div>
-                        <div className="text-[10px] font-mono text-slate-400 uppercase">LinkedIn</div>
-                        <div className="text-xs font-bold truncate">in/ojasvi-kathuria-2a8932299</div>
-                      </div>
-                    </a>
-
-                    <a
-                      href="https://github.com/Ojasvi777"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-3.5 rounded-xl bg-white/5 border border-white/10 hover:border-blue-400/50 flex items-center gap-3 transition-colors text-white"
-                    >
-                      <Github className="w-4 h-4 text-blue-400" />
-                      <div>
-                        <div className="text-[10px] font-mono text-slate-400 uppercase">GitHub</div>
-                        <div className="text-xs font-bold truncate">github.com/Ojasvi777</div>
-                      </div>
-                    </a>
-
-                    <a
-                      href="/content/about.md"
-                      download="Ojasvi_Kathuria_Resume.txt"
-                      className="p-3.5 rounded-xl bg-blue-600/20 border border-blue-500/40 hover:bg-blue-600/30 flex items-center gap-3 transition-colors text-white"
-                    >
-                      <FileText className="w-4 h-4 text-blue-300" />
-                      <div>
-                        <div className="text-[10px] font-mono text-blue-300 uppercase">Download Resume</div>
-                        <div className="text-xs font-bold">Ojasvi Kathuria (PDF/TXT)</div>
-                      </div>
-                    </a>
-                  </div>
-                </div>
-              )}
+                )}
+              </div>
             </div>
           )}
         </div>

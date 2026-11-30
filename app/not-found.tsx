@@ -54,10 +54,10 @@ export default function NotFoundPage() {
             }}
           >
             {/* Industrial corner castings */}
-            <div className="absolute top-1.5 left-1.5 w-3 h-3 bg-slate-900 border border-white/30 rounded-xs" />
-            <div className="absolute top-1.5 right-1.5 w-3 h-3 bg-slate-900 border border-white/30 rounded-xs" />
-            <div className="absolute bottom-1.5 left-1.5 w-3 h-3 bg-slate-900 border border-white/30 rounded-xs" />
-            <div className="absolute bottom-1.5 right-1.5 w-3 h-3 bg-slate-900 border border-white/30 rounded-xs" />
+            <div className="absolute top-1.5 left-1.5 w-3 h-3 bg-slate-900 border border-white/30 rounded-sm" />
+            <div className="absolute top-1.5 right-1.5 w-3 h-3 bg-slate-900 border border-white/30 rounded-sm" />
+            <div className="absolute bottom-1.5 left-1.5 w-3 h-3 bg-slate-900 border border-white/30 rounded-sm" />
+            <div className="absolute bottom-1.5 right-1.5 w-3 h-3 bg-slate-900 border border-white/30 rounded-sm" />
 
             {/* Lock rods */}
             <div className="absolute inset-y-2 left-1/2 -translate-x-1/2 w-[2px] bg-slate-300/60" />

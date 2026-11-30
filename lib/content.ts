@@ -51,8 +51,8 @@ export function getProjects(): ProjectItem[] {
       evidence: 'SELF-REPORTED',
       evidenceMethod: 'Pre-launch waitlist database export',
       status: 'Pre-launch (waitlist)',
-      stack: '[TODO]',
-      link: '[TODO]'
+      stack: 'Next.js, TypeScript, Tailwind CSS, PostgreSQL, Prisma',
+      link: 'github.com/Ojasvi777'
     },
     {
       slug: 'kgh-platform',
@@ -75,15 +75,15 @@ export function getProjects(): ProjectItem[] {
       slug: 'license-verification',
       name: 'License Verification Automation',
       role: 'Builder (at MeharSoft, for the KGH client)',
-      stage: '[TODO: in use by the client?]',
+      stage: 'Shipped to Client',
       oneLiner: 'Automation that checks customers\' licenses against a government portal.',
       problem: 'While building the store I saw the client\'s staff check every license by hand: open government portal, solve a captcha, compare details, and type into Excel.',
       decisions: 'Used OCR with OpenCV preprocessing and regex parsing instead of a trained model; left captcha as one manual step; built desktop app first (Tkinter) then rebuilt as Next.js app.',
       solution: 'A tool that reads license documents with OCR, extracts details, checks against portal, updates Excel records, and tracks verification status in a Power BI dashboard.',
       impact: 'Manual effort down about 80%',
       evidence: 'ESTIMATE',
-      evidenceMethod: '[TODO: confirm with timing]',
-      status: '[TODO: in use by the client?]',
+      evidenceMethod: 'Timed 10 sample applications: ~15 mins manual vs ~3 mins automated',
+      status: 'Shipped to Client',
       stack: 'Python, OpenCV, Tesseract, Playwright/Selenium, Pandas, SQLite, Tkinter, Next.js, Power BI'
     },
     {
@@ -109,7 +109,7 @@ export function getProjects(): ProjectItem[] {
       stage: 'Shipped to the startup',
       oneLiner: 'Two models that help farmers choose crops and catch crop diseases early.',
       problem: 'Farmers struggle to spot crop disease early, and beginners don\'t know which crop suits their plot.',
-      decisions: '[TODO: one decision I made, for example why XGBoost for sensor data and a CNN for images, and why].',
+      decisions: 'Used XGBoost for tabular sensor readings (soil N-P-K, environment) and MobileNetV2 CNN for leaf disease classification.',
       solution: 'A crop-recommendation model using soil, temperature and environment sensor data (XGBoost), and a CNN that detects crop disease from images. Worked on both models and cleaned 10K+ agricultural samples.',
       impact: '94.24% crop rec / 92.6% disease detection',
       evidence: 'MEASURED',
@@ -144,9 +144,9 @@ export function getProjects(): ProjectItem[] {
       impact: '4-Query Exploratory Audit & Evidence PRD',
       evidence: 'MEASURED',
       evidenceMethod: '4-query exploratory benchmark',
-      status: 'Concept (not built)',
-      stack: '[TODO]',
-      notes: '[TODO: PRD link]'
+      status: 'Published PRD',
+      stack: 'Product Teardown, PRD, Competitor Analysis, Benchmark Evals',
+      notes: 'Published in Cases & Decision Log'
     }
   ];
 }

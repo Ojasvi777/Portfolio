@@ -329,6 +329,9 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
   const handleSelect = (item: PaletteItem) => {
     onClose();
     router.push(item.route);
+    if (item.route.includes('#')) {
+      setTimeout(() => window.dispatchEvent(new Event('hashchange')), 60);
+    }
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -416,7 +419,7 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
                         <span>{item.title}</span>
                         {item.badge && (
                           <span
-                            className={`text-[9px] font-mono px-1.5 py-0.2 rounded ${
+                            className={`text-[9px] font-mono px-1.5 py-0.5 rounded ${
                               isSelected
                                 ? 'bg-white/20 text-white'
                                 : 'bg-zinc-800 text-zinc-400 border border-zinc-700'

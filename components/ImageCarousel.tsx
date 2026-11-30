@@ -13,23 +13,23 @@ export interface CarouselImage {
 
 interface ImageCarouselProps {
   images: CarouselImage[];
-  autoPlayInterval?: number; // default 2500ms
+  autoPlayInterval?: number; // default 3000ms
   className?: string;
 }
 
 export default function ImageCarousel({
   images,
-  autoPlayInterval = 2500,
+  autoPlayInterval = 3000,
   className = ''
 }: ImageCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const [isPaused, setIsPaused] = useState(false);
 
-  // Fallback safe images list: if empty, default to neutral graphic
-  const safeImages = images.length > 0 ? images : [{ src: '/projects/stageconnect.svg', caption: 'StageConnect' }];
+  // Fallback safe images list: filter out broken items
+  const safeImages = images.length > 0 ? images : [{ src: '/ojasvi.png', caption: 'Ojasvi Kathuria' }];
 
-  // Autoplay timer: changes slide every 2-3 seconds
+  // Autoplay timer
   useEffect(() => {
     if (isPaused || safeImages.length <= 1) return;
 
@@ -57,38 +57,38 @@ export default function ImageCarousel({
 
   const variants = {
     enter: (dir: number) => ({
-      x: dir > 0 ? 80 : -80,
+      x: dir > 0 ? 60 : -60,
       opacity: 0,
-      scale: 0.96
+      scale: 0.98
     }),
     center: {
       x: 0,
       opacity: 1,
       scale: 1,
       transition: {
-        x: { type: 'spring', stiffness: 300, damping: 30 },
-        opacity: { duration: 0.25 }
+        x: { type: 'spring', stiffness: 320, damping: 32 },
+        opacity: { duration: 0.22 }
       }
     },
     exit: (dir: number) => ({
-      x: dir > 0 ? -80 : 80,
+      x: dir > 0 ? -60 : 60,
       opacity: 0,
-      scale: 0.96,
+      scale: 0.98,
       transition: {
-        x: { type: 'spring', stiffness: 300, damping: 30 },
-        opacity: { duration: 0.2 }
+        x: { type: 'spring', stiffness: 320, damping: 32 },
+        opacity: { duration: 0.18 }
       }
     })
   };
 
   return (
     <div
-      className={`relative w-full h-full rounded-xl overflow-hidden bg-slate-900 border border-white/10 shadow-2xl group select-none ${className}`}
+      className={`relative w-full h-full rounded-xl overflow-hidden bg-[#070c18] border border-white/20 shadow-2xl group select-none ${className}`}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      {/* Slide Image */}
-      <div className="relative w-full h-full overflow-hidden">
+      {/* Slide Image Container */}
+      <div className="relative w-full h-full overflow-hidden flex items-center justify-center bg-gradient-to-b from-[#0a1122] to-[#040813]">
         <AnimatePresence initial={false} custom={direction} mode="popLayout">
           <motion.div
             key={currentIndex}
@@ -97,32 +97,32 @@ export default function ImageCarousel({
             initial="enter"
             animate="center"
             exit="exit"
-            className="absolute inset-0 w-full h-full"
+            className="absolute inset-0 w-full h-full flex items-center justify-center p-1"
           >
-            <div className="relative w-full h-full">
+            <div className="relative w-full h-full flex items-center justify-center">
               <Image
                 src={currentImage.src}
-                alt={currentImage.alt || currentImage.caption || 'Photo'}
+                alt={currentImage.alt || currentImage.caption || 'Product screenshot'}
                 fill
-                sizes="(max-width: 768px) 100vw, 320px"
-                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 420px"
+                className="object-contain drop-shadow-md"
                 unoptimized
                 priority
-                onError={(e) => {
-                  // Fallback safely to neutral graphic without rendering broken image
+                onError={(e: any) => {
                   const target = e.target as HTMLImageElement;
-                  if (target.src && !target.src.includes('stageconnect.svg')) {
-                    target.src = '/projects/stageconnect.svg';
+                  if (target.src && !target.src.includes('ojasvi.png')) {
+                    target.src = '/ojasvi.png';
                   }
                 }}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+              {/* Subtle bottom-only caption gradient - never darkens the actual screenshot */}
+              <div className="absolute bottom-0 inset-x-0 h-16 bg-gradient-to-t from-black/90 via-black/40 to-transparent pointer-events-none" />
             </div>
 
-            {/* Slide Caption */}
+            {/* Slide Caption Badge */}
             {currentImage.caption && (
-              <div className="absolute bottom-2 left-2.5 right-24 z-10 pointer-events-none">
-                <span className="inline-block px-2 py-0.5 rounded bg-black/75 backdrop-blur-md border border-white/10 text-[10px] md:text-xs font-mono text-white/90 truncate max-w-full pointer-events-auto shadow-md">
+              <div className="absolute bottom-2 left-2 right-12 z-10 pointer-events-none">
+                <span className="inline-block px-2.5 py-1 rounded-md bg-black/85 backdrop-blur-md border border-white/20 text-[11px] font-mono text-white truncate max-w-full pointer-events-auto shadow-lg">
                   {currentImage.caption}
                 </span>
               </div>
@@ -131,43 +131,43 @@ export default function ImageCarousel({
         </AnimatePresence>
       </div>
 
-      {/* Navigation Controls (Visible on hover or touch) */}
+      {/* Slide Index Dots */}
+      {safeImages.length > 1 && (
+        <div className="absolute top-2.5 right-2.5 z-20 flex items-center gap-1 bg-black/60 backdrop-blur-sm px-2 py-1 rounded-full border border-white/10">
+          {safeImages.map((_, i) => (
+            <button
+              key={i}
+              onClick={(e) => {
+                e.stopPropagation();
+                setDirection(i > currentIndex ? 1 : -1);
+                setCurrentIndex(i);
+              }}
+              className={`w-1.5 h-1.5 rounded-full transition-all cursor-pointer ${
+                i === currentIndex ? 'bg-blue-400 w-3' : 'bg-white/40 hover:bg-white/70'
+              }`}
+              aria-label={`Go to slide ${i + 1}`}
+            />
+          ))}
+        </div>
+      )}
+
+      {/* Navigation Controls */}
       {safeImages.length > 1 && (
         <>
           <button
             onClick={handlePrev}
             aria-label="Previous slide"
-            className="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-6 h-6 md:w-7 md:h-7 rounded-full bg-black/60 hover:bg-black/90 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-xs border border-white/20"
+            className="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-black/70 hover:bg-blue-600 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all backdrop-blur-sm border border-white/20 cursor-pointer shadow-md"
           >
-            <ChevronLeft className="w-3.5 h-3.5 md:w-4 md:h-4" />
+            <ChevronLeft className="w-4 h-4" />
           </button>
           <button
             onClick={handleNext}
             aria-label="Next slide"
-            className="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-6 h-6 md:w-7 md:h-7 rounded-full bg-black/60 hover:bg-black/90 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-xs border border-white/20"
+            className="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-black/70 hover:bg-blue-600 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all backdrop-blur-sm border border-white/20 cursor-pointer shadow-md"
           >
-            <ChevronRight className="w-3.5 h-3.5 md:w-4 md:h-4" />
+            <ChevronRight className="w-4 h-4" />
           </button>
-
-          {/* Dots Indicator */}
-          <div className="absolute bottom-1.5 right-2 z-20 flex items-center gap-1">
-            {safeImages.map((_, idx) => (
-              <button
-                key={idx}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setDirection(idx > currentIndex ? 1 : -1);
-                  setCurrentIndex(idx);
-                }}
-                aria-label={`Go to slide ${idx + 1}`}
-                className={`transition-all rounded-full ${
-                  idx === currentIndex
-                    ? 'w-4 h-1 bg-white'
-                    : 'w-1.5 h-1 bg-white/40 hover:bg-white/70'
-                }`}
-              />
-            ))}
-          </div>
         </>
       )}
     </div>

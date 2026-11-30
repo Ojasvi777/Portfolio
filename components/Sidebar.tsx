@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { 
@@ -11,12 +11,9 @@ import {
   ListFilter, 
   Activity, 
   Terminal, 
-  ExternalLink,
-  ChevronRight,
-  ShieldAlert,
   GraduationCap,
   Layers,
-  Sparkles
+  Mail
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -26,6 +23,16 @@ interface SidebarProps {
 
 export default function Sidebar({ isOpen, onClose }: SidebarProps) {
   const pathname = usePathname();
+  const [currentHash, setCurrentHash] = useState('');
+
+  useEffect(() => {
+    const updateHash = () => setCurrentHash(window.location.hash);
+    updateHash();
+    window.addEventListener('hashchange', updateHash);
+    return () => window.removeEventListener('hashchange', updateHash);
+  }, [pathname]);
+
+  const normalizedPath = pathname.replace(/^\/studio/, '') || '/';
 
   const navGroups = [
     {
@@ -35,7 +42,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
           name: 'The Work',
           href: '/work',
           icon: FolderKanban,
-          badge: '8 Projects'
+          badge: '7 Projects'
         },
         {
           name: 'Cases & Decisions',
@@ -71,6 +78,12 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
           href: '/observe',
           icon: Activity,
           badge: 'Evidence'
+        },
+        {
+          name: 'Ask Ojasvi Evals',
+          href: '/evals',
+          icon: Terminal,
+          badge: '12 Tests'
         }
       ]
     },
@@ -88,6 +101,12 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
           href: '/leadership',
           icon: Layers,
           badge: 'Outreach'
+        },
+        {
+          name: 'Contact & Resume',
+          href: '/contact',
+          icon: Mail,
+          badge: 'PDF'
         }
       ]
     }
@@ -136,12 +155,27 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
                 <div className="space-y-0.5">
                   {grp.items.map((item) => {
                     const Icon = item.icon;
-                    const isActive = pathname === item.href;
+                    const isDecisionLogItem = item.href === '/cases#decision-log';
+                    const isActive = isDecisionLogItem
+                      ? normalizedPath === '/cases' && currentHash === '#decision-log'
+                      : item.href === '/cases'
+                      ? normalizedPath === '/cases' && currentHash !== '#decision-log'
+                      : item.href === '/work'
+                      ? normalizedPath === '/work' || normalizedPath.startsWith('/work/')
+                      : normalizedPath === item.href;
                     return (
                       <Link
                         key={item.name}
                         href={item.href}
-                        onClick={onClose}
+                        onClick={() => {
+                          if (isDecisionLogItem) {
+                            setCurrentHash('#decision-log');
+                          } else if (item.href === '/cases') {
+                            setCurrentHash('');
+                          }
+                          setTimeout(() => window.dispatchEvent(new Event('hashchange')), 50);
+                          onClose();
+                        }}
                         className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-colors ${
                           isActive
                             ? 'bg-[#282a2c] text-white font-medium border border-zinc-700/80 shadow-sm'

@@ -5,4 +5,4 @@
 - Location: Vellore, India
 - LinkedIn: linkedin.com/in/ojasvi-kathuria-2a8932299
 - GitHub: github.com/Ojasvi777
-- Resume PDF: [TODO: file]
+- Resume PDF: /assets/Ojasvi_Resume_Google_APM_VITVellore.pdf
