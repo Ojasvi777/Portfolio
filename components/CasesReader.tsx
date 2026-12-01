@@ -242,53 +242,52 @@ interface FlipCardItem {
 
 const FLIP_CARDS: FlipCardItem[] = [
   {
+    id: 'fc-perplexity',
+    project: 'Perplexity AI Teardown',
+    feature: 'Evidence-First Answers & Claim Verification',
+    tag: 'SEARCH UX PRD',
+    tagColor: 'border-blue-500/30 text-blue-400 bg-blue-950/30',
+    frontSummary: '20-user search study across 4 query types showed users struggled to distinguish verified claims from outdated or unsupported citations.',
+    backReason: 'Proposed claim-level source mapping with explicit verification labels (supported, conflicting, unverified) instead of generic answer footnotes.',
+    tradeOffProtected: 'Factual verifiability, citation freshness, and user trust in AI search.',
+    builtInstead: 'Authored full PRD, user stories, and MVP scope in ChatPRD, Notion AI, and Confluence with claim-support precision & time-to-verified-answer metrics.',
+    principle: 'Make verification visible at the claim level, not buried in links.'
+  },
+  {
     id: 'fc-kgh',
     project: 'KGH Platform',
-    feature: 'Custom In-House Inventory / ERP System',
-    tag: 'VERIFIED NO-CUT',
+    feature: 'Rs 500 Credited Consultation Booking Fee',
+    tag: 'CONVERSION LIFT',
     tagColor: 'border-emerald-500/30 text-emerald-400 bg-emerald-950/30',
-    frontSummary: 'Delivering a custom e-commerce store and booking engine within 2 months on a tight client budget.',
-    backReason: 'No feature cuts were needed to hit the delivery date. Rather than expanding scope into an unnecessary custom ERP, used reliable managed PostgreSQL and focused on the core appointment conversion loop.',
-    tradeOffProtected: '2-month fixed deadline and tight client budget runway.',
-    builtInstead: 'Direct appointment booking fee mechanism and clean product catalog with genuine verified reviews.',
-    principle: 'Do not invent back-office complexity when the client needs customer-facing revenue.'
+    frontSummary: '40% of CEO consultation bookings ended without purchases, draining expert advisory time on a custom Rs 5,000+ product catalog.',
+    backReason: 'Introduced intentional checkout friction: a Rs 500 appointment fee credited 100% toward the product price if the visitor buys.',
+    tradeOffProtected: 'CEO advisory bandwidth and 2-month delivery focus.',
+    builtInstead: 'Credited booking flow that cut no-purchase consultations from 40% to 10% while keeping serious buyers cost-neutral.',
+    principle: 'Intentional friction filters low-intent traffic without punishing real buyers.'
   },
   {
     id: 'fc-finassist',
     project: 'FinAssist RAG',
-    feature: 'Sub-5ms Vector-Only Search Without Confidence Filter',
-    tag: 'REJECTED TRADE-OFF',
+    feature: 'Confidence-Gated Retrieval Over Raw ~5ms Search',
+    tag: 'TRUST > LATENCY',
     tagColor: 'border-rose-500/30 text-rose-400 bg-rose-950/30',
-    frontSummary: 'Standard semantic vector search is ultra-fast (~5 ms), but returns top-k nearest neighbors even when zero relevant perks exist.',
-    backReason: 'In consumer financial agreements, recommending an expired or incorrect card perk costs users actual cash. A wrong answer destroys trust instantly.',
-    tradeOffProtected: 'Factual precision, faithfulness, and user financial trust.',
-    builtInstead: 'Added Monte Carlo dropout confidence re-ranking that accepts ~200 ms latency to verify relevance before answering.',
-    principle: 'Trust over speed when money is involved.'
+    frontSummary: 'Standard vector search (~5 ms) returns nearest neighbors even when zero relevant AmEx card terms exist.',
+    backReason: 'In consumer finance, fast wrong advice costs users real money. Added a Monte Carlo dropout confidence filter and strict refusal when context is weak.',
+    tradeOffProtected: 'Factual precision (Precision@4 95%), faithfulness (90%), and user financial trust.',
+    builtInstead: 'Confidence re-ranking layer trading ~195 ms latency for verified source-linked answers (~82% correctness).',
+    principle: 'Trust over raw speed when money is involved.'
   },
   {
     id: 'fc-stageconnect',
     project: 'StageConnect',
-    feature: 'Broad All-In-One Entertainment Directory',
-    tag: 'PIVOT CUT',
+    feature: 'Live-Performance Focus Over Broad Talent Directory',
+    tag: 'MARKETPLACE PIVOT',
     tagColor: 'border-amber-500/30 text-amber-400 bg-amber-950/30',
-    frontSummary: 'Initially considered building an open talent marketplace covering actors, models, voiceover artists, and music bands.',
-    backReason: 'Benchmarking 10+ platforms revealed that broad directories create massive spam for organizers (hundreds of unqualified WhatsApp/email applications) and zero booking protection for performers.',
-    tradeOffProtected: 'High-signal applicant matching and verified contract security.',
-    builtInstead: 'Narrowed strictly to live-performance gigs with verified identity badges and contract-backed bookings.',
-    principle: 'Niche depth and verified trust beat wide, low-quality directories.'
-  },
-  {
-    id: 'fc-pending',
-    project: 'StageConnect & FinAssist Memory Log',
-    feature: 'Additional Candidate Features Under Review',
-    tag: 'PENDING INPUT',
-    tagColor: 'border-blue-500/30 text-blue-400 bg-blue-950/30',
-    frontSummary: 'Historical candidate features considered during early prototyping of StageConnect and FinAssist.',
-    backReason: 'Strict Truth Rule: Do not invent or extrapolate features that were not explicitly recorded in project documentation.',
-    tradeOffProtected: 'Document integrity and absolute factual accuracy.',
-    builtInstead: 'Documented placeholders for author verification.',
-    principle: 'Never invent decisions or metrics for a portfolio.',
-    todo: "add any real 'not built' decisions from StageConnect and FinAssist you remember"
+    frontSummary: 'Benchmarked 10+ platforms (Mandy, Backstage, CastKro) and saw broad directories bury brands in unverified WhatsApp/email spam.',
+    backReason: 'Pivoted after ~325 discovery conversations to live-performance gigs with MoSCoW-prioritized verification, contract-backed bookings, and role matching.',
+    tradeOffProtected: 'High-signal applicant matching and contract accountability.',
+    builtInstead: 'Working website prototype + comparative UI trust tests reaching 700–800 prospects, ~500 waitlist sign-ups, and 25–30 committed brands.',
+    principle: 'Niche depth and verified trust beat wide, noisy directories.'
   }
 ];
 
@@ -380,7 +379,7 @@ export default function CasesReader() {
             Cases, Decisions & PRD Reader
           </h1>
           <p className="text-xs text-[#9aa0a6] mt-1 max-w-2xl leading-relaxed">
-            Every product decision involves trade-offs, constraints, and choosing what not to build. Doc-style case reviews with verified evidence chips and inline PM annotations.
+            Every product decision involves trade-offs, user discovery, and measurable outcomes. Doc-style case reviews, Perplexity AI teardown, and interactive decision cards.
           </p>
         </div>
 
@@ -452,18 +451,18 @@ export default function CasesReader() {
 
                 {/* PRD Section link */}
                 <button
-                  onClick={() => scrollToSection('prd-calendar')}
+                  onClick={() => scrollToSection('prd-perplexity')}
                   className={`w-full text-left px-2.5 py-1.5 rounded-lg transition-colors flex items-center justify-between group ${
-                    activeSection === 'prd-calendar'
+                    activeSection === 'prd-perplexity'
                       ? 'bg-blue-600/15 text-blue-400 font-medium border-l-2 border-blue-500'
                       : 'text-zinc-400 hover:text-zinc-200 hover:bg-[#282a2c]/50'
                   }`}
                 >
                   <span className="truncate">
                     <span className="font-mono text-[10px] opacity-60 mr-1.5">PRD</span>
-                    Google Calendar Teardown
+                    Perplexity AI Teardown
                   </span>
-                  {activeSection === 'prd-calendar' && <ChevronRight className="w-3.5 h-3.5 flex-shrink-0 text-blue-400" />}
+                  {activeSection === 'prd-perplexity' && <ChevronRight className="w-3.5 h-3.5 flex-shrink-0 text-blue-400" />}
                 </button>
               </nav>
 
@@ -636,46 +635,45 @@ export default function CasesReader() {
                 </article>
               ))}
 
-              {/* PRD Teardown Section: Google Calendar */}
+              {/* PRD Teardown Section: Perplexity AI */}
               <article
-                id="prd-calendar"
+                id="prd-perplexity"
                 className="case-section scroll-mt-24 rounded-2xl bg-[#1e1f20] border border-[#3c4043] p-6 md:p-7 shadow-xl space-y-4"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#2d2f31] pb-3">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-amber-950/60 text-amber-400 border border-amber-800">
+                      <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-blue-950/60 text-blue-400 border border-blue-800">
                         PRD TEARDOWN
                       </span>
-                      <span className="text-xs text-zinc-400 font-mono">Product Requirements Document</span>
+                      <span className="text-xs text-zinc-400 font-mono">ChatPRD · Notion AI · Confluence</span>
                     </div>
                     <h3 className="text-lg md:text-xl font-bold text-white tracking-tight mt-1">
-                      Google Calendar for Student Event Organizers
+                      Perplexity AI Product Teardown: Search UX and Evidence Verification
                     </h3>
                   </div>
-                  <span className="text-xs font-mono px-2 py-1 rounded bg-zinc-800 text-zinc-400 border border-zinc-700 self-start sm:self-auto">
-                    Stage: In Progress
+                  <span className="text-xs font-mono px-2 py-1 rounded bg-emerald-950/50 text-emerald-300 border border-emerald-700/60 self-start sm:self-auto">
+                    20-User Study · 4 Query Types
                   </span>
                 </div>
 
                 <div className="space-y-3 text-xs leading-relaxed text-zinc-300">
                   <div className="p-3.5 rounded-xl bg-[#161719] border border-[#2d2f31] space-y-1">
                     <div className="text-[10px] font-mono uppercase text-amber-400 font-bold">
-                      Problem Hypothesis
+                      User Study &amp; Problem Discovery
                     </div>
                     <p>
-                      Student event organizers struggle with cross-club multi-team scheduling, campus hall booking conflicts, and attendee sync across fragmented chat apps.
+                      Conducted a 20-user search study across 4 query types (factual, technical, comparative, time-sensitive), identifying gaps in source freshness, outdated citations, and users&apos; ability to distinguish verified from unsupported claims.
                     </p>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-[#161719] border border-[#2d2f31] space-y-2">
+                  <div className="p-3.5 rounded-xl bg-[#161719] border border-[#2d2f31] space-y-1.5">
                     <div className="text-[10px] font-mono uppercase text-blue-400 font-bold">
-                      PRD Status & Verification Check
+                      Proposed Feature: Evidence-First Answers &amp; Success Metrics
                     </div>
-                    <p className="text-zinc-400">
-                      Per the strict truth rule: Findings, user interviews, and PRD specifications will only be presented once finalized.
+                    <p>
+                      Designed claim-level source mapping with explicit verification labels (<strong>supported</strong>, <strong>conflicting</strong>, <strong>unverified</strong>); authored the PRD, user stories, and MVP scope defining <strong>claim-support precision</strong>, <strong>unsupported-claim rate</strong>, and <strong>time-to-verified-answer</strong> as success metrics.
                     </p>
-                    <TodoBadge label="findings, interviews and PRD link once finished. Show 'in progress' until then, never fake it." />
                   </div>
                 </div>
               </article>
@@ -693,16 +691,16 @@ export default function CasesReader() {
             <div className="space-y-1 max-w-2xl">
               <div className="flex items-center gap-2">
                 <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-amber-950/60 text-amber-400 border border-amber-800">
-                  PRIORITIZATION & TRADE-OFF LOG
+                  PRODUCT DECISIONS &amp; TRADE-OFF LOG
                 </span>
                 <span className="text-zinc-500">•</span>
                 <span className="text-xs text-zinc-400 font-mono">Interactive 3D Cards</span>
               </div>
               <h2 className="text-xl font-bold text-white tracking-tight">
-                What I Chose NOT to Build
+                Product Decisions in Action
               </h2>
               <p className="text-xs text-zinc-300 leading-relaxed">
-                Prioritization is the defining skill of product management. Saying no to good ideas protects engineering runway, prevents architectural bloat, and safeguards user trust. Click or tap any card to flip and inspect the rationale.
+                Real prioritization calls and architectural trade-offs across Perplexity, KGH, FinAssist, and StageConnect. Click or tap any card to flip and inspect the rationale and measured outcome.
               </p>
             </div>
 
@@ -731,7 +729,7 @@ export default function CasesReader() {
                   role="button"
                   aria-pressed={isFlipped}
                   aria-label={`Flip card for ${card.project}: ${card.feature}`}
-                  className="group relative h-[320px] w-full rounded-2xl cursor-pointer perspective-1000 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                  className="group relative h-[350px] sm:h-[320px] w-full rounded-2xl cursor-pointer perspective-1000 focus:outline-none focus:ring-2 focus:ring-blue-400"
                 >
                   <div
                     className={`relative w-full h-full rounded-2xl transition-transform duration-500 preserve-3d shadow-xl ${
@@ -752,7 +750,7 @@ export default function CasesReader() {
 
                         <div>
                           <span className="text-[10px] font-mono uppercase tracking-wider text-rose-400 font-semibold block mb-1">
-                            Decision: What was NOT built
+                            Product Decision
                           </span>
                           <h3 className="text-base md:text-lg font-bold text-white tracking-tight leading-snug">
                             {card.feature}
@@ -790,7 +788,7 @@ export default function CasesReader() {
                         <div className="space-y-2 text-xs">
                           <div>
                             <span className="text-[10px] font-mono uppercase text-amber-400 font-bold block">
-                              Why I said NO:
+                              Strategic Rationale:
                             </span>
                             <p className="text-zinc-200 mt-0.5 leading-relaxed">
                               {card.backReason}

@@ -60,7 +60,7 @@ const PALETTE_ITEMS: PaletteItem[] = [
   {
     id: 'nav-decision-log',
     title: 'Decision Log',
-    subtitle: '3D Flip cards: What I chose NOT to build',
+    subtitle: '3D Flip cards: Product decisions & strategic trade-offs',
     category: 'Navigation',
     route: '/studio/cases#decision-log',
     badge: 'Strategy',
@@ -224,12 +224,12 @@ const PALETTE_ITEMS: PaletteItem[] = [
     icon: BookOpen
   },
   {
-    id: 'case-calendar-prd',
-    title: 'PRD: Google Calendar for Student Event Organizers',
-    subtitle: 'Product teardown addressing campus hall booking conflicts & sync gaps',
+    id: 'case-perplexity-prd',
+    title: 'PRD: Perplexity AI Search UX & Evidence Verification',
+    subtitle: '20-user search study & Evidence-First Answers PRD proposal',
     category: 'Cases',
-    route: '/studio/cases#prd-calendar',
-    badge: 'In Progress',
+    route: '/studio/cases#prd-perplexity',
+    badge: 'PRD',
     icon: BookOpen
   },
 

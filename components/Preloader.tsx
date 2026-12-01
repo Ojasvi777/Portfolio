@@ -31,7 +31,7 @@ export default function Preloader() {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.35, ease: 'easeInOut' }}
           onClick={() => setLoading(false)}
-          className="fixed inset-0 z-[99999] bg-[#070e1e] flex flex-col justify-between items-center pointer-events-auto select-none overflow-hidden cursor-pointer"
+          className="fixed inset-0 z-[99999] bg-[#1260e6] flex flex-col justify-between items-center pointer-events-auto select-none overflow-hidden cursor-pointer"
           title="Click to skip"
         >
           {/* Top Crane Rail */}
@@ -84,7 +84,7 @@ export default function Preloader() {
                     OJASVI KATHURIA
                   </span>
                   <div className="text-[10px] font-mono tracking-widest text-white/80 uppercase mt-0.5">
-                    PRODUCT &amp; AI SYSTEMS · 2026
+                    AI/ML · SOFTWARE · PRODUCT
                   </div>
                 </div>
 

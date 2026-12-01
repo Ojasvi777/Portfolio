@@ -31,10 +31,10 @@ export default function TopBar({ onToggleSidebar }: TopBarProps) {
     <>
       <header className="sticky top-0 z-30 bg-[#1e1f20] border-b border-[#3c4043] px-4 md:px-6 py-2.5 flex items-center justify-between text-white select-none">
         {/* Left: Mobile Toggle & Quick Search with Cmd+K */}
-        <div className="flex items-center space-x-3">
+        <div className="flex items-center space-x-2 sm:space-x-3 min-w-0">
           <button
             onClick={onToggleSidebar}
-            className="p-1.5 rounded-lg hover:bg-[#282a2c] text-[#9aa0a6] hover:text-white transition-colors md:hidden"
+            className="p-1.5 rounded-lg hover:bg-[#282a2c] text-[#9aa0a6] hover:text-white transition-colors md:hidden flex-shrink-0"
             aria-label="Toggle navigation"
           >
             <Menu className="w-5 h-5" />
@@ -43,11 +43,12 @@ export default function TopBar({ onToggleSidebar }: TopBarProps) {
           {/* Quick Search Button */}
           <button
             onClick={() => setIsPaletteOpen(true)}
-            className="relative flex items-center w-64 lg:w-80 bg-[#131314] hover:bg-[#18191b] border border-[#3c4043] rounded-xl pl-9 pr-3 py-1.5 text-xs text-left text-[#80868b] hover:text-[#e3e3e3] hover:border-slate-500 transition-all cursor-pointer group"
+            className="relative flex items-center w-9 sm:w-52 md:w-64 lg:w-80 bg-[#131314] hover:bg-[#18191b] border border-[#3c4043] rounded-xl pl-9 sm:pl-9 pr-2 sm:pr-3 py-1.5 text-xs text-left text-[#80868b] hover:text-[#e3e3e3] hover:border-slate-500 transition-all cursor-pointer group flex-shrink-0"
+            aria-label="Search projects, cases, metrics"
           >
-            <Search className="w-3.5 h-3.5 text-[#9aa0a6] absolute left-3 group-hover:text-blue-400 transition-colors pointer-events-none" />
-            <span className="truncate">Search projects, cases, metrics...</span>
-            <div className="ml-auto hidden sm:flex items-center gap-0.5">
+            <Search className="w-3.5 h-3.5 text-[#9aa0a6] absolute left-2.5 sm:left-3 group-hover:text-blue-400 transition-colors pointer-events-none" />
+            <span className="hidden sm:inline truncate">Search projects, cases, metrics...</span>
+            <div className="ml-auto hidden md:flex items-center gap-0.5">
               <kbd className="px-1.5 py-0.5 rounded bg-zinc-800 text-[10px] font-mono text-zinc-400 border border-zinc-700">
                 ⌘K
               </kbd>
@@ -56,16 +57,17 @@ export default function TopBar({ onToggleSidebar }: TopBarProps) {
         </div>
 
         {/* Right: Studio Actions (AI Studio Layout Mapping) */}
-        <div className="flex items-center space-x-2.5">
+        <div className="flex items-center space-x-2 flex-shrink-0">
           {/* Resume Download Button (ATS-compliant PDF) */}
           <a
             href="/assets/Ojasvi_Resume_Google_APM_VITVellore.pdf"
             download="Ojasvi_Resume_Google_APM_VITVellore.pdf"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-bold text-white bg-blue-600 hover:bg-blue-500 border border-blue-400/40 transition-colors shadow-sm cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-mono font-bold text-white bg-blue-600 hover:bg-blue-500 border border-blue-400/40 transition-colors shadow-sm cursor-pointer"
             title="Download ATS-Friendly PDF Resume"
           >
             <Download className="w-3.5 h-3.5 text-white" />
-            <span>Resume (PDF)</span>
+            <span className="hidden sm:inline">Resume (PDF)</span>
+            <span className="sm:hidden">CV</span>
           </a>
 
           {/* Home Link */}

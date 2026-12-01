@@ -265,61 +265,61 @@ export default function DepotScene() {
   }, [doorsOpen]);
 
   return (
-    <div className="relative w-full min-h-screen bg-[#080d1a] text-white overflow-hidden select-none font-sans">
+    <div className="relative w-full min-h-screen bg-[#1260e6] text-white overflow-x-hidden select-none font-sans">
       {/* =========================================================================
-          DESKTOP DEPOT YARD SCENE (>= 768px): Cinematic Industrial Dock Atmosphere
+          DESKTOP DEPOT YARD SCENE (>= 1024px): Bright Cobalt Industrial Dock Yard
          ========================================================================= */}
-      <div className="hidden md:block w-full h-screen relative overflow-hidden bg-gradient-to-b from-[#080e1e] via-[#0d1a36] to-[#050a14]">
+      <div className="hidden lg:block w-full h-screen min-h-[600px] relative overflow-hidden bg-[#1260e6]">
 
         {/* Ambient Yard Spotlight & Lighting Depth */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,rgba(37,99,235,0.22)_0%,transparent_75%)] pointer-events-none" />
-        <div className="absolute bottom-0 inset-x-0 h-56 bg-gradient-to-t from-[#02050b] via-[#050a14]/70 to-transparent pointer-events-none" />
-        <div className="absolute bottom-12 inset-x-0 h-[1px] bg-slate-700/40 pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,rgba(255,255,255,0.16)_0%,transparent_72%)] pointer-events-none" />
+        <div className="absolute bottom-0 inset-x-0 h-52 bg-gradient-to-t from-[#09358c]/55 via-[#0d4bb8]/25 to-transparent pointer-events-none" />
+        <div className="absolute bottom-12 inset-x-0 h-[1px] bg-white/15 pointer-events-none" />
 
         {/* ================= TOP NAVIGATION HEADER ================= */}
-        <header className="relative w-full z-40 px-6 lg:px-12 pt-4 flex items-center justify-between text-white">
-          <div className="flex flex-col">
+        <header className="relative w-full z-40 px-6 xl:px-12 pt-4 flex items-center justify-between gap-4 text-white">
+          <div className="flex flex-col min-w-0">
             <div className="flex items-center gap-2.5">
-              <span className="font-extrabold text-2xl lg:text-3xl tracking-tight text-white leading-none">
+              <span className="font-extrabold text-xl xl:text-3xl tracking-tight text-white leading-none truncate">
                 Ojasvi Kathuria
               </span>
-              <span className="hidden lg:inline-block px-2 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-[10px] font-mono text-blue-300">
+              <span className="hidden xl:inline-block px-2 py-0.5 rounded-full bg-white/15 border border-white/30 text-[10px] font-mono text-white">
                 VIT &apos;27
               </span>
             </div>
-            <span className="text-[10px] font-mono tracking-wider text-blue-200/80 uppercase mt-1">
-              AI PRODUCT MANAGER &amp; BUILDER · 7 PRODUCTION SYSTEMS
+            <span className="text-[10px] font-mono tracking-wider text-blue-100 uppercase mt-1 truncate">
+              AI/ML &amp; SOFTWARE · ASPIRING PRODUCT MANAGER
             </span>
           </div>
 
-          <nav className="flex items-center gap-5 lg:gap-8 text-xs font-semibold tracking-wide">
+          <nav className="flex items-center gap-4 xl:gap-7 text-xs font-semibold tracking-wide flex-shrink-0">
             <button
               onClick={() => handleOpenManifest('work')}
-              className="text-slate-300 hover:text-white transition-colors cursor-pointer"
+              className="text-blue-100 hover:text-white transition-colors cursor-pointer"
             >
               The Work
             </button>
             <button
               onClick={() => handleOpenManifest('cases')}
-              className="text-slate-300 hover:text-white transition-colors cursor-pointer"
+              className="text-blue-100 hover:text-white transition-colors cursor-pointer"
             >
               PM Work
             </button>
             <button
               onClick={() => handleOpenManifest('leadership')}
-              className="text-slate-300 hover:text-white transition-colors cursor-pointer"
+              className="text-blue-100 hover:text-white transition-colors cursor-pointer"
             >
               Leadership
             </button>
             <button
               onClick={() => handleOpenManifest('about')}
-              className="text-slate-300 hover:text-white transition-colors cursor-pointer"
+              className="text-blue-100 hover:text-white transition-colors cursor-pointer"
             >
               About
             </button>
             <button
               onClick={() => handleOpenManifest('contact')}
-              className="text-slate-300 hover:text-white transition-colors cursor-pointer"
+              className="text-blue-100 hover:text-white transition-colors cursor-pointer"
             >
               Contact
             </button>
@@ -328,7 +328,7 @@ export default function DepotScene() {
             <a
               href="/assets/Ojasvi_Resume_Google_APM_VITVellore.pdf"
               download="Ojasvi_Resume_Google_APM_VITVellore.pdf"
-              className="text-white flex items-center gap-1.5 font-bold text-xs bg-blue-600 hover:bg-blue-500 px-3.5 py-1.5 rounded-full border border-blue-400/50 shadow-md transition-all cursor-pointer"
+              className="text-[#1260e6] flex items-center gap-1.5 font-bold text-xs bg-white hover:bg-blue-50 px-3.5 py-1.5 rounded-full border border-white shadow-md transition-all cursor-pointer"
               title="Download ATS-Friendly PDF Resume"
             >
               <Download className="w-3.5 h-3.5" />
@@ -337,7 +337,7 @@ export default function DepotScene() {
 
             <button
               onClick={() => handleOpenManifest('contact')}
-              className="text-white hover:text-white flex items-center gap-1.5 font-bold text-xs bg-white/10 hover:bg-white/20 px-3.5 py-1.5 rounded-full border border-white/20 transition-all shadow-sm cursor-pointer"
+              className="text-white hover:text-white flex items-center gap-1.5 font-bold text-xs bg-white/15 hover:bg-white/25 px-3.5 py-1.5 rounded-full border border-white/25 transition-all shadow-sm cursor-pointer"
             >
               <span>Let&apos;s Talk</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -457,7 +457,7 @@ export default function DepotScene() {
                 {/* Empty Dock Slot when container is picked up by crane */}
                 {isPickedUp ? (
                   <div
-                    className="w-[190px] lg:w-[220px] h-[95px] lg:h-[110px] rounded-sm border-2 border-dashed border-white/35 bg-black/20 pointer-events-none"
+                    className="w-[clamp(150px,14.5vw,220px)] h-[clamp(78px,7.5vw,110px)] rounded-sm border-2 border-dashed border-white/35 bg-black/20 pointer-events-none"
                   />
                 ) : (
                   <motion.button
@@ -470,7 +470,7 @@ export default function DepotScene() {
                     disabled={isAnimating}
                     aria-label={`Open container: ${container.label}`}
                     tabIndex={0}
-                    className="relative block w-[190px] lg:w-[220px] h-[95px] lg:h-[110px] rounded-sm focus:outline-none focus:ring-4 focus:ring-blue-400 focus:ring-offset-2 focus:ring-offset-[#080d1a] cursor-pointer group"
+                    className="relative block w-[clamp(150px,14.5vw,220px)] h-[clamp(78px,7.5vw,110px)] rounded-sm focus:outline-none focus:ring-4 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#1260e6] cursor-pointer group"
                     style={{
                       backgroundColor: container.color,
                       transform: isHovered ? 'translateY(-10px) scale(1.02)' : 'translateY(0) scale(1)',
@@ -526,10 +526,10 @@ export default function DepotScene() {
 
                     {/* Container Face Stencil Typography: 2 Lines */}
                     <div className="relative z-10 w-full h-full flex flex-col items-center justify-center p-2 text-center select-none leading-none">
-                      <span className="font-mono font-black tracking-tight text-white text-base lg:text-xl drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] uppercase">
+                      <span className="font-mono font-black tracking-tight text-white text-[clamp(0.85rem,1.25vw,1.25rem)] drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] uppercase">
                         {container.splitLabel[0]}
                       </span>
-                      <span className="font-mono font-black tracking-tight text-white text-base lg:text-xl drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] uppercase mt-0.5">
+                      <span className="font-mono font-black tracking-tight text-white text-[clamp(0.85rem,1.25vw,1.25rem)] drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] uppercase mt-0.5">
                         {container.splitLabel[1]}
                       </span>
                     </div>
@@ -606,7 +606,7 @@ export default function DepotScene() {
                   stiffness: 140,
                   damping: 20
                 }}
-                className="relative mt-20 lg:mt-24 w-[92vw] max-w-[860px] min-h-[430px] max-h-[calc(100vh-6.5rem)] rounded-xl shadow-2xl pointer-events-auto"
+                className="relative mt-16 xl:mt-24 w-[92vw] max-w-[860px] max-h-[calc(100vh-5.5rem)] rounded-xl shadow-2xl pointer-events-auto"
                 style={{
                   perspective: '1400px'
                 }}
@@ -738,16 +738,34 @@ export default function DepotScene() {
                         </h2>
                       </div>
 
-                      {/* Pill Tags Row */}
+                      {/* Pill Tags Row (clickable links when tagLinks are provided) */}
                       <div className="flex flex-wrap gap-1.5 pt-1">
-                        {activeContainer.tags.map((tag, i) => (
-                          <span
-                            key={i}
-                            className="px-2.5 py-1 rounded-full bg-white/5 border border-white/15 text-[11px] font-mono text-slate-200"
-                          >
-                            {tag}
-                          </span>
-                        ))}
+                        {activeContainer.tags.map((tag, i) => {
+                          const href = activeContainer.tagLinks?.[tag];
+                          if (href) {
+                            const isExternal = href.startsWith('http');
+                            return (
+                              <a
+                                key={i}
+                                href={href}
+                                target={isExternal ? '_blank' : undefined}
+                                rel={isExternal ? 'noopener noreferrer' : undefined}
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-500/20 hover:bg-blue-500/35 border border-blue-400/40 text-[11px] font-mono text-blue-200 hover:text-white transition-colors"
+                              >
+                                <span>{tag}</span>
+                                <ExternalLink className="w-2.5 h-2.5 opacity-80" />
+                              </a>
+                            );
+                          }
+                          return (
+                            <span
+                              key={i}
+                              className="px-2.5 py-1 rounded-full bg-white/5 border border-white/15 text-[11px] font-mono text-slate-200"
+                            >
+                              {tag}
+                            </span>
+                          );
+                        })}
                       </div>
 
                       {/* Descriptive Paragraph */}
@@ -806,77 +824,97 @@ export default function DepotScene() {
       />
 
       {/* =========================================================================
-          MOBILE FALLBACK (< 768px): Clean High-Contrast Yard Cards
+          MOBILE, TABLET & SPLIT-SCREEN VIEW (< 1024px): Responsive Yard Grid
          ========================================================================= */}
-      <div className="block md:hidden min-h-screen px-4 py-8 bg-gradient-to-b from-[#080e1c] via-[#0d1a33] to-[#050912] text-white">
+      <div className="block lg:hidden min-h-screen px-4 sm:px-6 pt-8 pb-24 bg-[#1260e6] text-white">
         {/* Recruiter Identity Header */}
-        <div className="text-center pb-6 flex flex-col items-center">
-          <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-blue-400/50 shadow-xl mb-3 bg-[#0d1527]">
+        <div className="text-center pb-6 max-w-2xl mx-auto flex flex-col items-center">
+          <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-white/50 shadow-xl mb-3 bg-[#0d4bb8]">
             <img
               src="/ojasvi.png"
               alt="Ojasvi Kathuria"
               className="w-full h-full object-cover"
             />
           </div>
-          <h1 className="font-extrabold text-2xl tracking-tight text-white">Ojasvi Kathuria</h1>
-          <p className="text-xs font-mono text-blue-300 uppercase mt-1">
-            AI PRODUCT MANAGER &amp; BUILDER · VIT &apos;27
+          <h1 className="font-extrabold text-2xl sm:text-3xl tracking-tight text-white">Ojasvi Kathuria</h1>
+          <p className="text-xs font-mono text-blue-100 uppercase mt-1">
+            AI/ML &amp; SOFTWARE · ASPIRING PRODUCT MANAGER
           </p>
-          <p className="text-xs text-slate-300 mt-1 max-w-xs leading-relaxed">
-            I find the problem first. Then I build the AI.
+          <p className="text-xs sm:text-sm text-blue-100/90 mt-1.5 max-w-md leading-relaxed">
+            Final-year CS &amp; Business Systems · VIT Vellore (CGPA 8.88/10)
           </p>
 
           {/* Quick Action Buttons */}
-          <div className="flex items-center gap-2.5 mt-4">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 mt-4">
             <a
               href="/assets/Ojasvi_Resume_Google_APM_VITVellore.pdf"
               download="Ojasvi_Resume_Google_APM_VITVellore.pdf"
-              className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-mono text-xs font-bold uppercase tracking-wider shadow-md flex items-center gap-1.5"
+              className="px-4 py-2 rounded-lg bg-white hover:bg-blue-50 text-[#1260e6] font-mono text-xs font-bold uppercase tracking-wider shadow-md flex items-center gap-1.5"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Resume PDF</span>
             </a>
             <button
               onClick={() => handleOpenManifest('contact')}
-              className="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-white font-mono text-xs font-bold uppercase tracking-wider"
+              className="px-4 py-2 rounded-lg bg-white/15 hover:bg-white/25 border border-white/30 text-white font-mono text-xs font-bold uppercase tracking-wider cursor-pointer"
             >
-              Contact
+              Credentials &amp; Contact
             </button>
           </div>
         </div>
 
-        <div className="space-y-4">
+        <div className="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4">
           {CONTAINERS_DATA.map((container) => (
             <div
               key={container.id}
-              className="p-5 rounded-xl border border-white/20 shadow-xl"
+              className="p-5 rounded-xl border border-white/20 shadow-xl flex flex-col justify-between"
               style={{ backgroundColor: container.color }}
             >
-              <div className="flex justify-between items-center mb-2">
-                <span className="font-mono text-xs uppercase font-bold text-white/90">
-                  {container.num} / {container.label}
-                </span>
-                <button
-                  onClick={() => handleOpenManifest(container.manifestTab)}
-                  className="p-1.5 bg-black/40 rounded-full hover:bg-black/60 text-white cursor-pointer"
-                  aria-label={`Open ${container.label}`}
-                >
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
-
-              <h3 className="text-base font-bold text-white mb-1.5">{container.headline}</h3>
-              <p className="text-xs text-white/90 leading-relaxed mb-3">{container.description}</p>
-
-              <div className="flex flex-wrap gap-1.5 mb-3">
-                {container.tags.map((tag, i) => (
-                  <span
-                    key={i}
-                    className="px-2 py-0.5 rounded-full bg-black/30 border border-white/10 text-[10px] font-mono text-white"
-                  >
-                    {tag}
+              <div>
+                <div className="flex justify-between items-center mb-2">
+                  <span className="font-mono text-xs uppercase font-bold text-white/90">
+                    {container.num} / {container.label}
                   </span>
-                ))}
+                  <button
+                    onClick={() => handleOpenManifest(container.manifestTab)}
+                    className="p-1.5 bg-black/40 rounded-full hover:bg-black/60 text-white cursor-pointer"
+                    aria-label={`Open ${container.label}`}
+                  >
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
+
+                <h3 className="text-base font-bold text-white mb-1.5">{container.headline}</h3>
+                <p className="text-xs text-white/90 leading-relaxed mb-3">{container.description}</p>
+
+                <div className="flex flex-wrap gap-1.5 mb-4">
+                  {container.tags.map((tag, i) => {
+                    const href = container.tagLinks?.[tag];
+                    if (href) {
+                      const isExternal = href.startsWith('http');
+                      return (
+                        <a
+                          key={i}
+                          href={href}
+                          target={isExternal ? '_blank' : undefined}
+                          rel={isExternal ? 'noopener noreferrer' : undefined}
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/20 hover:bg-white/30 border border-white/30 text-[10px] font-mono text-white underline"
+                        >
+                          <span>{tag}</span>
+                          <ExternalLink className="w-2.5 h-2.5" />
+                        </a>
+                      );
+                    }
+                    return (
+                      <span
+                        key={i}
+                        className="px-2 py-0.5 rounded-full bg-black/30 border border-white/10 text-[10px] font-mono text-white"
+                      >
+                        {tag}
+                      </span>
+                    );
+                  })}
+                </div>
               </div>
 
               <button

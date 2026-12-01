@@ -31,6 +31,8 @@
 - Findings: Top asks: better fabric quality, more variety, better durability.
 - Data hygiene: [TODO: recompute all tables from the raw responses so every chart uses N=33.]
 
-## Decision Log: What I chose NOT to build
-- KGH platform: no feature cuts were needed, so do not show one.
-- StageConnect: [TODO: add any real 'not built' decisions from StageConnect and FinAssist you remember.]
+## Decision Log: Product Decisions & Strategic Trade-Offs
+- Perplexity AI Teardown: Designed Evidence-First Answers with claim-level source mapping and verification labels (supported, conflicting, unverified) after a 20-user search study across 4 query types; defined claim-support precision, unsupported-claim rate, and time-to-verified-answer as success metrics.
+- KGH platform: Introduced a Rs 500 appointment booking fee credited 100% against purchases (products ~Rs 5,000), cutting no-purchase consultations from 40% to 10% while keeping serious buyers cost-neutral.
+- FinAssist: Traded ~195 ms latency for a Monte Carlo dropout confidence filter and strict refusal on weak context, achieving 95% Precision@4 and 90% faithfulness.
+- StageConnect: Pivoted from broad talent discovery to live-performance gigs after ~325 conversations and benchmarking 10+ platforms, prioritizing verified profiles and contract-backed bookings with MoSCoW.

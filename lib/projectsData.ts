@@ -110,9 +110,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     },
     links: {
       githubUrl: 'https://github.com/Ojasvi777',
-      githubLabel: 'View GitHub Profile',
-      liveUrl: 'mailto:ojasvikathuria777@gmail.com?subject=StageConnect%20Demo',
-      liveLabel: 'Request Waitlist Demo'
+      githubLabel: 'View GitHub Profile'
     },
     image: '/projects/stageconnect.svg'
   },
@@ -431,49 +429,49 @@ export const PROJECTS_DATA: ProjectItem[] = [
     id: 'perplexity-teardown',
     title: 'Perplexity Product Teardown',
     summary:
-      'A teardown of Perplexity\'s search experience and a proposal called Evidence-first Answers.',
-    status: 'Published PRD',
+      'A 20-user search UX teardown of Perplexity AI and an Evidence-First Answers PRD proposal.',
+    status: 'Product Teardown & PRD',
     statusColor: 'text-rose-400 border-rose-400/30 bg-rose-500/10',
     role: 'Independent',
     timeframe: '2026',
-    stack: ['Product Teardown', 'PRD', 'Competitor Analysis', 'Eval Benchmarking'],
+    stack: ['Product Teardown', 'PRD & User Stories', 'ChatPRD & Notion AI', 'Confluence & Evals'],
     whyBuilt:
-      'I wanted to understand why people trust or distrust answers from AI search tools, and what a product could do about it.',
+      'I wanted to understand why people trust or distrust answers from AI search tools, and how product design can help users separate verified claims from unsupported or outdated citations.',
     whyBuiltLabel: 'Why I did it',
     whatIBuilt:
-      'Studied user journeys, answer quality, citations, freshness and positioning. Proposed Evidence-first Answers: each factual claim is mapped to a supporting source passage, and partially supported, conflicting or unverified claims are flagged. Wrote the PRD, user stories, MVP scope and technical workflow.',
+      'Conducted a 20-user search study across 4 query types (factual, technical, comparative, time-sensitive), identifying gaps in source freshness, outdated citations, and claim verification. Proposed Evidence-First Answers with claim-level source mapping and verification labels (supported, conflicting, unverified), and authored the PRD, user stories, and MVP scope using ChatPRD, Notion AI, and Confluence.',
     whatIBuiltLabel: 'What I did',
     decisions: [
       {
         decision:
-          'Weighed verification accuracy against response speed, inference cost and user trust.',
-        why: 'Balancing user wait time against ungrounded hallucination risk.'
+          'Added claim-level source mapping and explicit verification labels (supported, conflicting, unverified) rather than generic link lists.',
+        why: 'Users struggled to tell verified claims apart from unsupported or stale citations in AI summaries.'
       },
       {
         decision:
-          'Defined success metrics: claim-support precision, unsupported-claim rate, time-to-verified-answer.',
-        why: 'To measure whether factual grounding actually improves trust without unacceptable latency.'
+          'Defined claim-support precision, unsupported-claim rate, and time-to-verified-answer as primary success metrics.',
+        why: 'Balances factual grounding against verification latency and inference cost.'
       }
     ],
     whatHappened: {
       text:
-        'A 4-query exploratory test (factual, technical, comparative, time-sensitive) showed a freshness gap: one answer acknowledged a newer 2026 estimate but did not give the figure. This is a concept and a PRD, not a shipped product.',
+        'Completed a 20-user search study across factual, technical, comparative, and time-sensitive queries, documenting freshness and citation-verification gaps. Authored the full PRD, user stories, and MVP scope as an independent product teardown.',
       evidenceChips: [
         {
-          label: '4-Query Exploratory Test',
+          label: '20-User Search Study',
           type: 'MEASURED',
-          method: 'Factual, technical, comparative, time-sensitive queries'
+          method: '4 query types: factual, technical, comparative, time-sensitive'
         },
         {
           label: 'Freshness Gap Documented',
           type: 'MEASURED',
-          method: '2026 estimate acknowledgement evaluation'
+          method: 'Citation currency & claim verification evaluation'
         }
       ]
     },
     links: {
       prdUrl: '/cases',
-      prdLabel: 'Read Full PRD in Cases'
+      prdLabel: 'Read PRD in Cases'
     },
     image: '/projects/perplexity-prd.svg'
   }

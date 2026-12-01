@@ -54,7 +54,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
           name: 'Decision Log',
           href: '/cases#decision-log',
           icon: ListFilter,
-          badge: 'What I Said No To'
+          badge: 'Trade-Offs'
         }
       ]
     },
@@ -68,7 +68,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
           badge: 'Stack'
         },
         {
-          name: 'Process',
+          name: 'Metrics & Process',
           href: '/process',
           icon: Workflow,
           badge: 'Methodology'
@@ -127,7 +127,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
         w-64 bg-[#1e1f20] border-r border-[#3c4043] flex flex-col justify-between
         transform transition-transform duration-200 ease-in-out
         ${isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
-        h-screen select-none
+        h-[100dvh] md:h-screen select-none
       `}>
         {/* Top Header */}
         <div>
@@ -140,7 +140,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
                 <div className="text-sm font-bold text-white tracking-tight flex items-center gap-1.5">
                   <span>Ojasvi</span>
                 </div>
-                <div className="text-[11px] text-[#9aa0a6]">Product &amp; AI Builder</div>
+                <div className="text-[11px] text-[#9aa0a6]">AI/ML, Software &amp; Aspiring PM</div>
               </div>
             </Link>
           </div>

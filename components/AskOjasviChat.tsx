@@ -24,10 +24,10 @@ interface ChatMessage {
 }
 
 const STARTER_PROMPTS = [
-  'What did Ojasvi choose NOT to build?',
-  'Why does FinAssist add 200ms latency?',
-  'How many people are on the StageConnect waitlist?',
-  'What was your role in KGH Platform?'
+  'Why should I hire Ojasvi?',
+  'What are her core strengths?',
+  'Why might someone hesitate to hire her?',
+  'Tell me about her Perplexity AI PRD'
 ];
 
 export default function AskOjasviChat() {
@@ -36,7 +36,7 @@ export default function AskOjasviChat() {
     {
       id: 'msg-init',
       sender: 'assistant',
-      text: "Hi, I'm Ojasvi's portfolio AI assistant. I answer questions strictly from verified portfolio content under 80 words. What would you like to know?",
+      text: "Hi, I'm Ojasvi's portfolio AI assistant. Ask me anything about her projects, PM decisions, strengths, limits, leadership, or tech stack.",
       source: 'ask-ojasvi.md',
       timestamp: 'Just now'
     }
@@ -122,7 +122,7 @@ export default function AskOjasviChat() {
           onClick={() => setIsOpen(false)}
         >
           <div
-            className="w-full max-w-md h-full bg-[#18191b] border-l border-[#3c4043] shadow-2xl flex flex-col justify-between"
+            className="w-full max-w-md h-[100dvh] bg-[#18191b] border-l border-[#3c4043] shadow-2xl flex flex-col justify-between"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Drawer Header */}

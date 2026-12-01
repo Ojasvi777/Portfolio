@@ -136,17 +136,17 @@ export function getProjects(): ProjectItem[] {
       slug: 'perplexity-teardown',
       name: 'Perplexity Product Teardown',
       role: 'Independent',
-      stage: 'Concept (not built)',
-      oneLiner: 'A teardown of Perplexity\'s search experience and a proposal called Evidence-first Answers.',
-      problem: 'I wanted to understand why people trust or distrust answers from AI search tools, and what a product could do about it.',
-      decisions: 'Weighed verification accuracy against response speed, inference cost and user trust; defined success metrics (claim-support precision, unsupported-claim rate, time-to-verified-answer).',
-      outcome: 'A 4-query exploratory test showed a freshness gap: one answer acknowledged a newer 2026 estimate but did not give the figure. This is a concept and a PRD, not a shipped product.',
-      impact: '4-Query Exploratory Audit & Evidence PRD',
+      stage: 'Concept PRD',
+      oneLiner: 'A 20-user search UX teardown of Perplexity AI and an Evidence-First Answers PRD proposal.',
+      problem: 'Users struggled to distinguish verified claims from outdated citations and unsupported statements across AI search responses.',
+      decisions: 'Proposed claim-level source mapping with verification labels (supported, conflicting, unverified); defined claim-support precision, unsupported-claim rate, and time-to-verified-answer as success metrics.',
+      outcome: 'Completed a 20-user search study across 4 query types (factual, technical, comparative, time-sensitive) and authored the PRD, user stories, and MVP scope using ChatPRD, Notion AI, and Confluence.',
+      impact: '20-User Search Study & Evidence-First PRD',
       evidence: 'MEASURED',
-      evidenceMethod: '4-query exploratory benchmark',
-      status: 'Published PRD',
-      stack: 'Product Teardown, PRD, Competitor Analysis, Benchmark Evals',
-      notes: 'Published in Cases & Decision Log'
+      evidenceMethod: '20-user search study across 4 query types',
+      status: 'Concept PRD',
+      stack: 'Product Teardown, PRD, User Stories, ChatPRD, Notion AI, Confluence',
+      notes: 'Product Teardown & PRD in Cases'
     }
   ];
 }

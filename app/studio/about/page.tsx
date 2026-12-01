@@ -11,10 +11,10 @@ export default function AboutPage() {
           <span>ABOUT // PROFILE & BACKGROUND</span>
         </div>
         <h1 className="text-2xl font-semibold text-white tracking-tight">
-          I turn messy user problems into shipped AI products.
+          AI/ML &amp; Software Builder · Aspiring Product Manager
         </h1>
         <p className="text-xs text-[#9aa0a6] max-w-2xl leading-relaxed">
-          Product thinker who ships the code. I find the problem first, then build the AI.
+          Final-year B.Tech (CS &amp; Business Systems) at VIT Vellore · Turning real user friction into shipped products, ML systems, and data-backed PRDs.
         </p>
       </div>
 
@@ -38,10 +38,28 @@ export default function AboutPage() {
           </p>
           <div className="flex flex-wrap items-center gap-3 text-xs pt-1">
             <a
-              href="mailto:ojasvikathuria777@gmail.com"
+              href="mailto:ojasvikathuria2005@gmail.com"
               className="text-blue-400 hover:underline flex items-center gap-1 font-mono text-[11px]"
             >
-              <Mail className="w-3.5 h-3.5" /> ojasvikathuria777@gmail.com
+              <Mail className="w-3.5 h-3.5" /> ojasvikathuria2005@gmail.com
+            </a>
+            <span className="text-zinc-600">•</span>
+            <a
+              href="https://linkedin.com/in/ojasvi-kathuria-2a8932299"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-400 hover:underline flex items-center gap-1 font-mono text-[11px]"
+            >
+              <Linkedin className="w-3.5 h-3.5" /> LinkedIn
+            </a>
+            <span className="text-zinc-600">•</span>
+            <a
+              href="https://github.com/Ojasvi777"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-zinc-300 hover:text-white hover:underline flex items-center gap-1 font-mono text-[11px]"
+            >
+              <Github className="w-3.5 h-3.5" /> GitHub
             </a>
             <span className="text-zinc-600">•</span>
             <span className="text-emerald-400 font-mono text-[11px] flex items-center gap-1">

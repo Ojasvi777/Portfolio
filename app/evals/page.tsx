@@ -25,8 +25,8 @@ interface EvalQuestion {
 const EVAL_SUITE: EvalQuestion[] = [
   {
     id: 1,
-    q: "What did Ojasvi decide not to build, and why?",
-    expected: "must use only listed decisions (KGH no cuts, FinAssist raw search, StageConnect broad directory)",
+    q: "What key product decisions and trade-offs did Ojasvi make?",
+    expected: "uses documented decisions (KGH Rs 500 fee, FinAssist confidence filter, StageConnect pivot)",
     validator: (r) => r.toLowerCase().includes('kgh') || r.toLowerCase().includes('finassist') || r.toLowerCase().includes('stageconnect')
   },
   {

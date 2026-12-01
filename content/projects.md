@@ -91,15 +91,15 @@
 - Links: GitHub [TODO].
 
 ## 7. Perplexity Product Teardown
-- Status: Concept (not built)
+- Status: Concept PRD
 - Role: Independent
 - Timeframe: 2026
-- Stack: [TODO]
-- Summary: A teardown of Perplexity's search experience and a proposal called Evidence-first Answers.
-- Why I did it: I wanted to understand why people trust or distrust answers from AI search tools, and what a product could do about it.
-- What I did: Studied user journeys, answer quality, citations, freshness and positioning. Proposed Evidence-first Answers: each factual claim is mapped to a supporting source passage, and partially supported, conflicting or unverified claims are flagged. Wrote the PRD, user stories, MVP scope and technical workflow.
+- Stack: Product Teardown, PRD, User Stories, ChatPRD, Notion AI, Confluence
+- Summary: A 20-user search UX teardown of Perplexity AI and a proposal called Evidence-First Answers.
+- Why I did it: I wanted to understand why people trust or distrust answers from AI search tools, and what product design can do about source freshness and claim verification.
+- What I did: Conducted a 20-user search study across 4 query types (factual, technical, comparative, time-sensitive), identifying gaps in source freshness, outdated citations, and users' ability to distinguish verified from unsupported claims. Proposed Evidence-First Answers with claim-level source mapping and verification labels (supported, conflicting, unverified). Authored the PRD, user stories, and MVP scope (drafted and refined with ChatPRD, Notion AI, and Confluence).
 - Decisions:
   - Weighed verification accuracy against response speed, inference cost and user trust.
   - Defined success metrics: claim-support precision, unsupported-claim rate, time-to-verified-answer.
-- What happened: A 4-query exploratory test (factual, technical, comparative, time-sensitive) showed a freshness gap: one answer acknowledged a newer 2026 estimate but did not give the figure. This is a concept and a PRD, not a shipped product. [TODO: user observation sessions, if done.]
-- Links: PRD [TODO]. No GitHub button.
+- What happened: Documented freshness and citation gaps across the 20-user study and delivered a full PRD, user stories, and MVP scope as an independent product teardown.
+- Links: PRD in Cases.

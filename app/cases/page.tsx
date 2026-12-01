@@ -3,7 +3,7 @@ import CasesReader from '@/components/CasesReader';
 
 export const metadata = {
   title: 'Cases & Decision Log | Ojasvi',
-  description: 'Doc-style case studies, PRDs, and the Decision Log (what I chose not to build).'
+  description: 'Doc-style case studies, Perplexity AI PRD, and interactive product decision trade-off cards.'
 };
 
 export default function CasesPage() {
