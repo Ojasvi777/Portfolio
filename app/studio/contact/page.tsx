@@ -9,11 +9,8 @@ export default function StudioContactPage() {
   const [copiedCreds, setCopiedCreds] = useState(false);
 
   const handleGenerateKey = () => {
-    setIsGenerating(true);
-    setTimeout(() => {
-      setIsGenerating(false);
-      setApiKeyGenerated(true);
-    }, 450);
+    setIsGenerating(false);
+    setApiKeyGenerated(true);
   };
 
   const handleCopyAll = () => {

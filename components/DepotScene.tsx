@@ -107,25 +107,33 @@ export default function DepotScene() {
                     // Phase 7: Barn doors swing open
                     setDoorsOpen(true);
                     setIsAnimating(false);
-                  }, 480);
-                }, 350);
-              }, 400);
-            }, 250);
-          }, 450);
-        }, 350);
+                  }, 170);
+                }, 130);
+              }, 140);
+            }, 90);
+          }, 160);
+        }, 130);
         return;
       }
 
       // Standard pick from idle center (50%)
       setIsAnimating(true);
 
-      if (prefersReducedMotion) {
+      const isCompactViewport = typeof window !== 'undefined' && window.innerWidth < 1024;
+      if (prefersReducedMotion || isCompactViewport) {
         setCraneX(50);
         setCraneCableVh(12);
         setPickedUpId(id);
         setActiveContainerId(id);
-        setDoorsOpen(true);
-        setIsAnimating(false);
+        if (prefersReducedMotion) {
+          setDoorsOpen(true);
+          setIsAnimating(false);
+        } else {
+          scheduleStep(() => {
+            setDoorsOpen(true);
+            setIsAnimating(false);
+          }, 120);
+        }
         return;
       }
 
@@ -148,9 +156,9 @@ export default function DepotScene() {
             // Step 4: Barn doors swing wide open
             setDoorsOpen(true);
             setIsAnimating(false);
-          }, 480);
-        }, 350);
-      }, 420);
+          }, 170);
+        }, 130);
+      }, 150);
     },
     [isAnimating, activeContainerId, doorsOpen, prefersReducedMotion, scheduleStep]
   );
@@ -163,17 +171,20 @@ export default function DepotScene() {
 
     setIsAnimating(true);
 
-    if (prefersReducedMotion) {
+    const isCompactViewport = typeof window !== 'undefined' && window.innerWidth < 1024;
+    if (prefersReducedMotion || isCompactViewport) {
       setDoorsOpen(false);
-      setActiveContainerId(null);
-      setPickedUpId(null);
-      setCraneX(50);
-      setCraneCableVh(8);
-      setIsAnimating(false);
-      const origIndex = CONTAINERS_DATA.findIndex((c) => c.id === current.id);
-      if (origIndex >= 0 && triggerRefs.current[origIndex]) {
-        triggerRefs.current[origIndex]?.focus();
-      }
+      scheduleStep(() => {
+        setActiveContainerId(null);
+        setPickedUpId(null);
+        setCraneX(50);
+        setCraneCableVh(8);
+        setIsAnimating(false);
+        const origIndex = CONTAINERS_DATA.findIndex((c) => c.id === current.id);
+        if (origIndex >= 0 && triggerRefs.current[origIndex]) {
+          triggerRefs.current[origIndex]?.focus();
+        }
+      }, prefersReducedMotion ? 0 : 280);
       return;
     }
 
@@ -186,25 +197,22 @@ export default function DepotScene() {
       setCraneCableVh(current.clawHeightVh);
 
       scheduleStep(() => {
-        // Step 3: Touchdown! Release container and retract cable
+        // Step 3: Touchdown! Release container, retract cable, and immediately unlock clicks
         setPickedUpId(null);
         setActiveContainerId(null);
         setCraneCableVh(8);
+        setIsAnimating(false);
 
         scheduleStep(() => {
-          // Step 4: Empty crane smoothly glides all the way back to CENTER (50%)!
+          // Step 4: Empty crane smoothly glides back to CENTER (50%)
           setCraneX(50);
-
-          scheduleStep(() => {
-            setIsAnimating(false);
-            const origIndex = CONTAINERS_DATA.findIndex((c) => c.id === current.id);
-            if (origIndex >= 0 && triggerRefs.current[origIndex]) {
-              triggerRefs.current[origIndex]?.focus();
-            }
-          }, 420);
-        }, 250);
-      }, 460);
-    }, 350);
+          const origIndex = CONTAINERS_DATA.findIndex((c) => c.id === current.id);
+          if (origIndex >= 0 && triggerRefs.current[origIndex]) {
+            triggerRefs.current[origIndex]?.focus();
+          }
+        }, 90);
+      }, 160);
+    }, 140);
   }, [isAnimating, activeContainerId, prefersReducedMotion, scheduleStep]);
 
   // Open the Depot Manifest modal directly without leaving the page
@@ -553,266 +561,461 @@ export default function DepotScene() {
             <span className="text-sm">↓</span>
           </button>
         </div>
+      </div>
 
-        {/* ================= OPEN CONTAINER SHOWCASE (CRANE LIFTED + BARN DOORS SWUNG OPEN) ================= */}
-        <AnimatePresence>
-          {activeContainer && (
-            <div className="absolute inset-0 z-50 pointer-events-none flex flex-col items-center">
-              {/* Subtle Yard Dimmer */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.25 }}
-                onClick={handleCloseContainer}
-                className="absolute inset-0 bg-[#06193d]/50 backdrop-blur-[2px] cursor-pointer pointer-events-auto"
-              />
+      {/* =========================================================================
+          MOBILE, TABLET & SPLIT-SCREEN YARD (< 1024px): REAL 3D SHIPPING CONTAINERS
+         ========================================================================= */}
+      <div className="block lg:hidden relative min-h-screen bg-[#1260e6] text-white overflow-hidden flex flex-col justify-between pb-24">
+        {/* Ambient Yard Spotlight & Lighting Depth */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,rgba(255,255,255,0.16)_0%,transparent_72%)] pointer-events-none" />
+        <div className="absolute bottom-0 inset-x-0 h-44 bg-gradient-to-t from-[#09358c]/55 via-[#0d4bb8]/25 to-transparent pointer-events-none" />
 
-              {/* Lifted Container Assembly (Held right under top crane claw) */}
+        {/* Compact Top Header */}
+        <div>
+          <header className="relative z-30 px-4 sm:px-6 pt-3.5 pb-2 flex flex-wrap items-center justify-between gap-2.5 text-white">
+            <div className="flex flex-col min-w-0">
+              <div className="flex items-center gap-2">
+                <span className="font-extrabold text-lg sm:text-2xl tracking-tight text-white leading-none truncate">
+                  Ojasvi Kathuria
+                </span>
+                <span className="px-2 py-0.5 rounded-full bg-white/15 border border-white/30 text-[9px] font-mono text-white">
+                  VIT &apos;27
+                </span>
+              </div>
+              <span className="text-[9px] sm:text-[10px] font-mono tracking-wider text-blue-100 uppercase mt-1 truncate">
+                AI/ML &amp; SOFTWARE · ASPIRING PRODUCT MANAGER
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2 flex-shrink-0">
+              <a
+                href="/assets/Ojasvi_Resume_Google_APM_VITVellore.pdf"
+                download="Ojasvi_Resume_Google_APM_VITVellore.pdf"
+                className="text-[#1260e6] flex items-center gap-1 font-bold text-[11px] bg-white hover:bg-blue-50 px-3 py-1.5 rounded-full shadow-md transition-all"
+              >
+                <Download className="w-3 h-3" />
+                <span>Resume</span>
+              </a>
+              <button
+                onClick={() => handleOpenManifest('contact')}
+                className="text-white flex items-center gap-1 font-bold text-[11px] bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-full border border-white/25 transition-all cursor-pointer"
+              >
+                <span>Connect</span>
+              </button>
+            </div>
+          </header>
+
+          {/* Compact Quick Section Nav */}
+          <div className="relative z-30 px-4 sm:px-6 pb-2 flex items-center gap-3 overflow-x-auto scrollbar-none text-[11px] font-semibold text-blue-100">
+            <button onClick={() => handleOpenManifest('work')} className="hover:text-white whitespace-nowrap cursor-pointer">The Work</button>
+            <button onClick={() => handleOpenManifest('cases')} className="hover:text-white whitespace-nowrap cursor-pointer">PM Work</button>
+            <button onClick={() => handleOpenManifest('leadership')} className="hover:text-white whitespace-nowrap cursor-pointer">Leadership</button>
+            <button onClick={() => handleOpenManifest('about')} className="hover:text-white whitespace-nowrap cursor-pointer">About</button>
+            <button onClick={() => handleOpenManifest('observe')} className="hover:text-white whitespace-nowrap cursor-pointer">Metrics</button>
+          </div>
+
+          {/* Overhead Gantry Crane Top Rail */}
+          <div className="relative w-full z-20 pt-1">
+            <div className="relative w-full h-2 bg-gradient-to-b from-[#ffffff] via-[#e2e8f0] to-[#cbd5e1] border-b border-slate-400 shadow-sm">
+              <div className="absolute inset-0 flex justify-between items-center px-4 pointer-events-none opacity-50">
+                {Array.from({ length: 14 }).map((_, i) => (
+                  <div key={i} className="w-1 h-1 rounded-full bg-slate-600" />
+                ))}
+              </div>
+            </div>
+            {/* Centered Crane Trolley & Spreader */}
+            <div className="mx-auto w-fit flex flex-col items-center -mt-1 pointer-events-none">
+              <div className="w-12 h-5 bg-white rounded-sm border border-slate-300 shadow-lg flex items-center justify-center gap-2">
+                <div className="w-1.5 h-1.5 rounded-full bg-slate-400" />
+                <div className="w-1.5 h-1.5 rounded-full bg-slate-400" />
+              </div>
+              <div className="w-1.5 h-5 bg-white shadow" />
+              <div className="relative -mt-0.5 w-32 h-3 bg-white rounded-sm border border-slate-300 shadow-xl flex items-center justify-between px-1">
+                <div className="w-2.5 h-6 bg-white rounded-b-sm border border-slate-300 -mb-4" />
+                <div className="w-10 h-1 bg-slate-300 rounded-full" />
+                <div className="w-2.5 h-6 bg-white rounded-b-sm border border-slate-300 -mb-4" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Background "PORTFOLIO" Watermark */}
+        <div
+          className="absolute inset-x-0 top-[26%] flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden"
+          aria-hidden="true"
+        >
+          <span className="font-black text-white/10 uppercase select-none leading-none tracking-tight text-[19vw]">
+            PORTFOLIO
+          </span>
+        </div>
+
+        {/* 7 Real 3D Shipping Containers Yard Grid (Split-Screen & Phone) */}
+        <div className="relative z-10 w-full max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-6">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 sm:gap-x-6 gap-y-7 sm:gap-y-8 justify-items-center">
+            {CONTAINERS_DATA.map((container, idx) => {
+              const isPickedUp = pickedUpId === container.id;
+              const tiltAngles = [-3, 2, -2, 3, -3, 2, -1];
+              const tilt = tiltAngles[idx % tiltAngles.length];
+              const isLastOdd = idx === CONTAINERS_DATA.length - 1;
+
+              return (
+                <div
+                  key={container.id}
+                  className={`w-full flex justify-center ${
+                    isLastOdd ? 'col-span-2 sm:col-span-3' : ''
+                  }`}
+                  style={{ transform: `rotate(${tilt}deg)` }}
+                >
+                  {isPickedUp ? (
+                    <div className="w-full max-w-[195px] h-[92px] sm:h-[104px] rounded-sm border-2 border-dashed border-white/35 bg-black/20 pointer-events-none" />
+                  ) : (
+                    <button
+                      onClick={() => handleOpenContainer(container.id)}
+                      disabled={isAnimating}
+                      aria-label={`Open container: ${container.label}`}
+                      className="relative block w-full max-w-[195px] h-[92px] sm:h-[104px] rounded-sm focus:outline-none focus:ring-4 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#1260e6] cursor-pointer group active:scale-95 transition-transform"
+                      style={{
+                        backgroundColor: container.color,
+                        boxShadow: '0 16px 28px -6px rgba(0,0,0,0.6)'
+                      }}
+                    >
+                      {/* 3D Top Shaded Bevel */}
+                      <div
+                        className="absolute -top-3 inset-x-0 h-3 rounded-t-sm pointer-events-none opacity-90"
+                        style={{
+                          backgroundColor: container.colorDark,
+                          transform: 'skewX(-28deg)',
+                          transformOrigin: 'bottom left'
+                        }}
+                      />
+
+                      {/* Corrugated Vertical Ribbed Steel Texture */}
+                      <div
+                        className="absolute inset-0 rounded-sm pointer-events-none opacity-85"
+                        style={{
+                          backgroundImage: `
+                            repeating-linear-gradient(
+                              90deg,
+                              rgba(0, 0, 0, 0.35) 0px,
+                              rgba(0, 0, 0, 0.35) 5px,
+                              transparent 5px,
+                              transparent 13px,
+                              rgba(255, 255, 255, 0.2) 13px,
+                              rgba(255, 255, 255, 0.2) 15px
+                            ),
+                            linear-gradient(
+                              180deg,
+                              rgba(255, 255, 255, 0.25) 0%,
+                              transparent 25%,
+                              rgba(0, 0, 0, 0.4) 100%
+                            )
+                          `
+                        }}
+                      />
+
+                      {/* Corner Castings */}
+                      <div className="absolute top-1 left-1 w-2 h-2 bg-[#121620] border border-white/20 rounded-sm" />
+                      <div className="absolute top-1 right-1 w-2 h-2 bg-[#121620] border border-white/20 rounded-sm" />
+                      <div className="absolute bottom-1 left-1 w-2 h-2 bg-[#121620] border border-white/20 rounded-sm" />
+                      <div className="absolute bottom-1 right-1 w-2 h-2 bg-[#121620] border border-white/20 rounded-sm" />
+
+                      {/* Vertical Center Lock Seam */}
+                      <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[1px] bg-black/60" />
+                      <div className="absolute top-1 bottom-1 left-1/2 -translate-x-1/2 w-[2px] bg-slate-200/50 rounded-full" />
+
+                      {/* Container Face Stencil Typography */}
+                      <div className="relative z-10 w-full h-full flex flex-col items-center justify-center p-2 text-center select-none leading-none">
+                        <span className="font-mono font-black tracking-tight text-white text-base sm:text-lg drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] uppercase">
+                          {container.splitLabel[0]}
+                        </span>
+                        <span className="font-mono font-black tracking-tight text-white text-base sm:text-lg drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] uppercase mt-0.5">
+                          {container.splitLabel[1]}
+                        </span>
+                      </div>
+
+                      {/* Cast Ground Shadow */}
+                      <div className="absolute -bottom-2.5 inset-x-2 h-2 bg-black/45 blur-sm rounded-full pointer-events-none" />
+                    </button>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Bottom CTA Pill */}
+        <div className="relative z-20 flex justify-center pt-2">
+          <button
+            onClick={() => handleOpenContainer('say-hello')}
+            className="px-5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white font-mono text-[11px] font-bold tracking-widest uppercase transition-all shadow-md backdrop-blur-sm flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>TAP A CONTAINER</span>
+            <span className="text-sm">↑</span>
+          </button>
+        </div>
+      </div>
+
+      {/* =========================================================================
+          UNIFIED OPEN CONTAINER SHOWCASE (WORKS ON DESKTOP, SPLIT-SCREEN & PHONE)
+         ========================================================================= */}
+      <AnimatePresence>
+        {activeContainer && (
+          <div className="fixed inset-0 z-50 pointer-events-none flex items-center lg:items-start justify-center p-3 sm:p-4 lg:p-0">
+            {/* Subtle Yard Dimmer */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              onClick={handleCloseContainer}
+              className="absolute inset-0 bg-[#06193d]/65 cursor-pointer pointer-events-auto"
+            />
+
+            {/* Lifted Container Assembly (Held right under top crane claw) */}
+            <motion.div
+              ref={dialogRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label={activeContainer.label}
+              initial={
+                !prefersReducedMotion
+                  ? {
+                      y: 180,
+                      scale: 0.65,
+                      opacity: 0.8
+                    }
+                  : { opacity: 0, scale: 0.95 }
+              }
+              animate={
+                !prefersReducedMotion
+                  ? {
+                      y: 0,
+                      scale: 1,
+                      opacity: 1
+                    }
+                  : { opacity: 1, scale: 1 }
+              }
+              exit={
+                !prefersReducedMotion
+                  ? {
+                      y: 180,
+                      scale: 0.65,
+                      opacity: 0
+                    }
+                  : { opacity: 0, scale: 0.95 }
+              }
+              transition={{
+                type: 'spring',
+                stiffness: 150,
+                damping: 20
+              }}
+              className="relative lg:mt-20 xl:mt-24 w-[94vw] max-w-[860px] max-h-[88dvh] lg:max-h-[calc(100vh-5.5rem)] rounded-xl shadow-2xl pointer-events-auto"
+              style={{
+                perspective: '1400px'
+              }}
+            >
+              {/* Spreader Claw gripping the top of the container */}
+              <div className="hidden sm:flex absolute -top-6 inset-x-12 lg:inset-x-16 h-4 bg-white rounded-sm border border-slate-300 shadow-xl items-center justify-between px-2 pointer-events-none z-40">
+                <div className="w-3.5 h-6 bg-white rounded-b border border-slate-400 -mb-4 shadow-sm" />
+                <div className="w-20 h-1 bg-slate-300 rounded-full" />
+                <div className="w-3.5 h-6 bg-white rounded-b border border-slate-400 -mb-4 shadow-sm" />
+              </div>
+
+              {/* ================= 3D CONTAINER BARN DOORS (SWING OUTWARD) ================= */}
+              {/* Left Door */}
               <motion.div
-                ref={dialogRef}
-                role="dialog"
-                aria-modal="true"
-                aria-label={activeContainer.label}
-                initial={
-                  !prefersReducedMotion
-                    ? {
-                        y: 340,
-                        scale: 0.5,
-                        opacity: 0.8
-                      }
-                    : { opacity: 0, scale: 0.95 }
-                }
-                animate={
-                  !prefersReducedMotion
-                    ? {
-                        y: 0,
-                        scale: 1,
-                        opacity: 1
-                      }
-                    : { opacity: 1, scale: 1 }
-                }
-                exit={
-                  !prefersReducedMotion
-                    ? {
-                        y: 340,
-                        scale: 0.5,
-                        opacity: 0
-                      }
-                    : { opacity: 0, scale: 0.95 }
-                }
-                transition={{
-                  type: 'spring',
-                  stiffness: 140,
-                  damping: 20
-                }}
-                className="relative mt-16 xl:mt-24 w-[92vw] max-w-[860px] max-h-[calc(100vh-5.5rem)] rounded-xl shadow-2xl pointer-events-auto"
+                initial={{ rotateY: 0 }}
+                animate={{ rotateY: doorsOpen ? -78 : 0 }}
+                exit={{ rotateY: 0 }}
+                transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
+                className="absolute inset-y-0 left-0 w-1/2 z-30 pointer-events-none rounded-l-xl border-r border-black/40 shadow-2xl"
                 style={{
-                  perspective: '1400px'
+                  backgroundColor: activeContainer.color,
+                  transformOrigin: 'left center',
+                  backgroundImage: `
+                    repeating-linear-gradient(
+                      90deg,
+                      rgba(0, 0, 0, 0.35) 0px,
+                      rgba(0, 0, 0, 0.35) 6px,
+                      transparent 6px,
+                      transparent 16px,
+                      rgba(255, 255, 255, 0.18) 16px,
+                      rgba(255, 255, 255, 0.18) 18px
+                    ),
+                    linear-gradient(
+                      180deg,
+                      rgba(255, 255, 255, 0.25) 0%,
+                      transparent 25%,
+                      rgba(0, 0, 0, 0.4) 100%
+                    )
+                  `
                 }}
               >
-                {/* Spreader Claw gripping the top of the container */}
-                <div className="absolute -top-6 inset-x-16 h-4 bg-white rounded-sm border border-slate-300 shadow-xl flex items-center justify-between px-2 pointer-events-none z-40">
-                  <div className="w-3.5 h-6 bg-white rounded-b border border-slate-400 -mb-4 shadow-sm" />
-                  <div className="w-20 h-1 bg-slate-300 rounded-full" />
-                  <div className="w-3.5 h-6 bg-white rounded-b border border-slate-400 -mb-4 shadow-sm" />
-                </div>
-
-                {/* ================= 3D CONTAINER BARN DOORS (SWING OUTWARD) ================= */}
-                {/* Left Door */}
-                <motion.div
-                  initial={{ rotateY: 0 }}
-                  animate={{ rotateY: doorsOpen ? -78 : 0 }}
-                  exit={{ rotateY: 0 }}
-                  transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
-                  className="absolute inset-y-0 left-0 w-1/2 z-30 pointer-events-none rounded-l-xl border-r border-black/40 shadow-2xl"
-                  style={{
-                    backgroundColor: activeContainer.color,
-                    transformOrigin: 'left center',
-                    backgroundImage: `
-                      repeating-linear-gradient(
-                        90deg,
-                        rgba(0, 0, 0, 0.35) 0px,
-                        rgba(0, 0, 0, 0.35) 6px,
-                        transparent 6px,
-                        transparent 16px,
-                        rgba(255, 255, 255, 0.18) 16px,
-                        rgba(255, 255, 255, 0.18) 18px
-                      ),
-                      linear-gradient(
-                        180deg,
-                        rgba(255, 255, 255, 0.25) 0%,
-                        transparent 25%,
-                        rgba(0, 0, 0, 0.4) 100%
-                      )
-                    `
-                  }}
-                >
-                  <div className="absolute top-2 left-2 w-3 h-3 bg-[#111622] border border-white/20 rounded-sm" />
-                  <div className="absolute bottom-2 left-2 w-3 h-3 bg-[#111622] border border-white/20 rounded-sm" />
-                </motion.div>
-
-                {/* Right Door */}
-                <motion.div
-                  initial={{ rotateY: 0 }}
-                  animate={{ rotateY: doorsOpen ? 78 : 0 }}
-                  exit={{ rotateY: 0 }}
-                  transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
-                  className="absolute inset-y-0 right-0 w-1/2 z-30 pointer-events-none rounded-r-xl border-l border-black/40 shadow-2xl"
-                  style={{
-                    backgroundColor: activeContainer.color,
-                    transformOrigin: 'right center',
-                    backgroundImage: `
-                      repeating-linear-gradient(
-                        90deg,
-                        rgba(0, 0, 0, 0.35) 0px,
-                        rgba(0, 0, 0, 0.35) 6px,
-                        transparent 6px,
-                        transparent 16px,
-                        rgba(255, 255, 255, 0.18) 16px,
-                        rgba(255, 255, 255, 0.18) 18px
-                      ),
-                      linear-gradient(
-                        180deg,
-                        rgba(255, 255, 255, 0.25) 0%,
-                        transparent 25%,
-                        rgba(0, 0, 0, 0.4) 100%
-                      )
-                    `
-                  }}
-                >
-                  <div className="absolute top-2 right-2 w-3 h-3 bg-[#111622] border border-white/20 rounded-sm" />
-                  <div className="absolute bottom-2 right-2 w-3 h-3 bg-[#111622] border border-white/20 rounded-sm" />
-                </motion.div>
-
-                {/* ================= DARK CORRUGATED INTERIOR (REVEALED INSIDE) ================= */}
-                <div className="relative w-full h-full max-h-[calc(100vh-6.5rem)] overflow-y-auto p-6 lg:p-8 rounded-xl border border-white/20 bg-[#0c1222] flex flex-col justify-between shadow-2xl">
-                  {/* Vertical corrugated shadow ribs */}
-                  <div
-                    className="absolute inset-0 opacity-15 pointer-events-none"
-                    style={{
-                      backgroundImage:
-                        'repeating-linear-gradient(90deg, #fff 0px, #fff 2px, transparent 2px, transparent 22px)'
-                    }}
-                  />
-
-                  {/* Top Header inside container */}
-                  <div className="relative z-10 flex items-center justify-between pb-3 border-b border-slate-700/80">
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs text-blue-400 font-bold uppercase tracking-wider">
-                        {activeContainer.num} / {activeContainer.label}
-                      </span>
-                    </div>
-
-                    <button
-                      ref={closeButtonRef}
-                      onClick={handleCloseContainer}
-                      aria-label="Close container"
-                      className="w-8 h-8 rounded-full border border-slate-700 bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition-all focus:outline-none focus:ring-2 focus:ring-blue-400 cursor-pointer"
-                    >
-                      <X className="w-4 h-4" />
-                    </button>
-                  </div>
-
-                  {/* Main Interior Content Grid */}
-                  <div className="relative z-10 py-3 grid grid-cols-1 md:grid-cols-12 gap-6 items-center flex-1">
-                    {/* LEFT COLUMN: High-Contrast Framed Image Carousel */}
-                    <div className="md:col-span-5 w-full h-[220px] lg:h-[240px] rounded-lg overflow-hidden shadow-2xl border border-white/20 bg-[#060a14]">
-                      <ImageCarousel
-                        images={activeContainer.images}
-                        autoPlayInterval={2800}
-                        className="w-full h-full"
-                      />
-                    </div>
-
-                    {/* RIGHT COLUMN: Headline, Tags, Description & Evidence Chips */}
-                    <div className="md:col-span-7 flex flex-col justify-center space-y-3">
-                      <div>
-                        <h2 className="text-2xl lg:text-3xl font-bold tracking-tight text-white leading-tight">
-                          {activeContainer.headline}{' '}
-                          {activeContainer.highlightWord && (
-                            <span className="text-red-500 font-extrabold">
-                              {activeContainer.highlightWord}
-                            </span>
-                          )}
-                        </h2>
-                      </div>
-
-                      {/* Pill Tags Row (clickable links when tagLinks are provided) */}
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {activeContainer.tags.map((tag, i) => {
-                          const href = activeContainer.tagLinks?.[tag];
-                          if (href) {
-                            const isExternal = href.startsWith('http');
-                            return (
-                              <a
-                                key={i}
-                                href={href}
-                                target={isExternal ? '_blank' : undefined}
-                                rel={isExternal ? 'noopener noreferrer' : undefined}
-                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-500/20 hover:bg-blue-500/35 border border-blue-400/40 text-[11px] font-mono text-blue-200 hover:text-white transition-colors"
-                              >
-                                <span>{tag}</span>
-                                <ExternalLink className="w-2.5 h-2.5 opacity-80" />
-                              </a>
-                            );
-                          }
-                          return (
-                            <span
-                              key={i}
-                              className="px-2.5 py-1 rounded-full bg-white/5 border border-white/15 text-[11px] font-mono text-slate-200"
-                            >
-                              {tag}
-                            </span>
-                          );
-                        })}
-                      </div>
-
-                      {/* Descriptive Paragraph */}
-                      <p className="text-xs lg:text-sm text-slate-300 leading-relaxed">
-                        {activeContainer.description}
-                      </p>
-
-                      {/* Evidence Chips */}
-                      {activeContainer.evidenceChips && activeContainer.evidenceChips.length > 0 && (
-                        <div className="flex flex-wrap items-center gap-2 pt-1">
-                          {activeContainer.evidenceChips.map((chip, idx) => (
-                            <div
-                              key={idx}
-                              className="flex items-center gap-1.5 text-[11px] font-mono text-slate-200 bg-white/5 border border-white/10 px-2 py-0.5 rounded-md"
-                            >
-                              <span>{chip.label}</span>
-                              <EvidenceChip
-                                type={chip.type}
-                                method={chip.method}
-                              />
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Bottom Footer: Open Depot Manifest CTA (Keeps user in Depot layer!) */}
-                  <div className="relative z-10 pt-3 border-t border-slate-800/80 flex items-center justify-between">
-                    <span className="text-[11px] font-mono text-slate-400">
-                      Press <kbd className="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300 text-[10px]">Esc</kbd> or click outside to close
-                    </span>
-
-                    <button
-                      onClick={() => handleOpenManifest(activeContainer.manifestTab)}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-mono text-xs font-bold uppercase tracking-wider shadow-lg transition-all focus:outline-none focus:ring-2 focus:ring-blue-400 border border-blue-400/40 cursor-pointer"
-                    >
-                      <span>{activeContainer.ctaLabel}</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </div>
+                <div className="absolute top-2 left-2 w-3 h-3 bg-[#111622] border border-white/20 rounded-sm" />
+                <div className="absolute bottom-2 left-2 w-3 h-3 bg-[#111622] border border-white/20 rounded-sm" />
               </motion.div>
-            </div>
-          )}
-        </AnimatePresence>
-      </div>
+
+              {/* Right Door */}
+              <motion.div
+                initial={{ rotateY: 0 }}
+                animate={{ rotateY: doorsOpen ? 78 : 0 }}
+                exit={{ rotateY: 0 }}
+                transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
+                className="absolute inset-y-0 right-0 w-1/2 z-30 pointer-events-none rounded-r-xl border-l border-black/40 shadow-2xl"
+                style={{
+                  backgroundColor: activeContainer.color,
+                  transformOrigin: 'right center',
+                  backgroundImage: `
+                    repeating-linear-gradient(
+                      90deg,
+                      rgba(0, 0, 0, 0.35) 0px,
+                      rgba(0, 0, 0, 0.35) 6px,
+                      transparent 6px,
+                      transparent 16px,
+                      rgba(255, 255, 255, 0.18) 16px,
+                      rgba(255, 255, 255, 0.18) 18px
+                    ),
+                    linear-gradient(
+                      180deg,
+                      rgba(255, 255, 255, 0.25) 0%,
+                      transparent 25%,
+                      rgba(0, 0, 0, 0.4) 100%
+                    )
+                  `
+                }}
+              >
+                <div className="absolute top-2 right-2 w-3 h-3 bg-[#111622] border border-white/20 rounded-sm" />
+                <div className="absolute bottom-2 right-2 w-3 h-3 bg-[#111622] border border-white/20 rounded-sm" />
+              </motion.div>
+
+              {/* ================= DARK CORRUGATED INTERIOR (REVEALED INSIDE) ================= */}
+              <div className="relative w-full h-full max-h-[88dvh] lg:max-h-[calc(100vh-5.5rem)] overflow-y-auto p-4 sm:p-6 lg:p-8 rounded-xl border border-white/20 bg-[#0c1222] flex flex-col justify-between shadow-2xl">
+                {/* Vertical corrugated shadow ribs */}
+                <div
+                  className="absolute inset-0 opacity-15 pointer-events-none"
+                  style={{
+                    backgroundImage:
+                      'repeating-linear-gradient(90deg, #fff 0px, #fff 2px, transparent 2px, transparent 22px)'
+                  }}
+                />
+
+                {/* Top Header inside container */}
+                <div className="relative z-10 flex items-center justify-between pb-3 border-b border-slate-700/80">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-xs text-blue-400 font-bold uppercase tracking-wider">
+                      {activeContainer.num} / {activeContainer.label}
+                    </span>
+                  </div>
+
+                  <button
+                    ref={closeButtonRef}
+                    onClick={handleCloseContainer}
+                    aria-label="Close container"
+                    className="w-8 h-8 rounded-full border border-slate-700 bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition-all focus:outline-none focus:ring-2 focus:ring-blue-400 cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+
+                {/* Main Interior Content Grid */}
+                <div className="relative z-10 py-3 grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 items-center flex-1">
+                  {/* LEFT COLUMN: High-Contrast Framed Image Carousel */}
+                  <div className="md:col-span-5 w-full h-[180px] sm:h-[220px] lg:h-[240px] rounded-lg overflow-hidden shadow-2xl border border-white/20 bg-[#060a14]">
+                    <ImageCarousel
+                      images={activeContainer.images}
+                      autoPlayInterval={2800}
+                      className="w-full h-full"
+                    />
+                  </div>
+
+                  {/* RIGHT COLUMN: Headline, Tags, Description & Evidence Chips */}
+                  <div className="md:col-span-7 flex flex-col justify-center space-y-2.5 sm:space-y-3">
+                    <div>
+                      <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-white leading-tight">
+                        {activeContainer.headline}{' '}
+                        {activeContainer.highlightWord && (
+                          <span className="text-red-500 font-extrabold">
+                            {activeContainer.highlightWord}
+                          </span>
+                        )}
+                      </h2>
+                    </div>
+
+                    {/* Pill Tags Row (clickable links when tagLinks are provided) */}
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {activeContainer.tags.map((tag, i) => {
+                        const href = activeContainer.tagLinks?.[tag];
+                        if (href) {
+                          const isExternal = href.startsWith('http');
+                          return (
+                            <a
+                              key={i}
+                              href={href}
+                              target={isExternal ? '_blank' : undefined}
+                              rel={isExternal ? 'noopener noreferrer' : undefined}
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-500/20 hover:bg-blue-500/35 border border-blue-400/40 text-[11px] font-mono text-blue-200 hover:text-white transition-colors"
+                            >
+                              <span>{tag}</span>
+                              <ExternalLink className="w-2.5 h-2.5 opacity-80" />
+                            </a>
+                          );
+                        }
+                        return (
+                          <span
+                            key={i}
+                            className="px-2.5 py-1 rounded-full bg-white/5 border border-white/15 text-[11px] font-mono text-slate-200"
+                          >
+                            {tag}
+                          </span>
+                        );
+                      })}
+                    </div>
+
+                    {/* Descriptive Paragraph */}
+                    <p className="text-xs lg:text-sm text-slate-300 leading-relaxed">
+                      {activeContainer.description}
+                    </p>
+
+                    {/* Evidence Chips */}
+                    {activeContainer.evidenceChips && activeContainer.evidenceChips.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-2 pt-1">
+                        {activeContainer.evidenceChips.map((chip, idx) => (
+                          <div
+                            key={idx}
+                            className="flex items-center gap-1.5 text-[11px] font-mono text-slate-200 bg-white/5 border border-white/10 px-2 py-0.5 rounded-md"
+                          >
+                            <span>{chip.label}</span>
+                            <EvidenceChip
+                              type={chip.type}
+                              method={chip.method}
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Bottom Footer: Open Depot Manifest CTA (Keeps user in Depot layer!) */}
+                <div className="relative z-10 pt-3 border-t border-slate-800/80 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+                  <span className="hidden sm:inline text-[11px] font-mono text-slate-400">
+                    Press <kbd className="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300 text-[10px]">Esc</kbd> or click outside to close
+                  </span>
+
+                  <button
+                    onClick={() => handleOpenManifest(activeContainer.manifestTab)}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-mono text-xs font-bold uppercase tracking-wider shadow-lg transition-all focus:outline-none focus:ring-2 focus:ring-blue-400 border border-blue-400/40 cursor-pointer"
+                  >
+                    <span>{activeContainer.ctaLabel}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
 
       {/* =========================================================================
           DEPOT EXTENSION MANIFEST MODAL (Full Reading Blueprint Overlay)
@@ -822,112 +1025,6 @@ export default function DepotScene() {
         initialTab={manifestInitialTab}
         onClose={() => setIsManifestOpen(false)}
       />
-
-      {/* =========================================================================
-          MOBILE, TABLET & SPLIT-SCREEN VIEW (< 1024px): Responsive Yard Grid
-         ========================================================================= */}
-      <div className="block lg:hidden min-h-screen px-4 sm:px-6 pt-8 pb-24 bg-[#1260e6] text-white">
-        {/* Recruiter Identity Header */}
-        <div className="text-center pb-6 max-w-2xl mx-auto flex flex-col items-center">
-          <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-white/50 shadow-xl mb-3 bg-[#0d4bb8]">
-            <img
-              src="/ojasvi.png"
-              alt="Ojasvi Kathuria"
-              className="w-full h-full object-cover"
-            />
-          </div>
-          <h1 className="font-extrabold text-2xl sm:text-3xl tracking-tight text-white">Ojasvi Kathuria</h1>
-          <p className="text-xs font-mono text-blue-100 uppercase mt-1">
-            AI/ML &amp; SOFTWARE · ASPIRING PRODUCT MANAGER
-          </p>
-          <p className="text-xs sm:text-sm text-blue-100/90 mt-1.5 max-w-md leading-relaxed">
-            Final-year CS &amp; Business Systems · VIT Vellore (CGPA 8.88/10)
-          </p>
-
-          {/* Quick Action Buttons */}
-          <div className="flex flex-wrap items-center justify-center gap-2.5 mt-4">
-            <a
-              href="/assets/Ojasvi_Resume_Google_APM_VITVellore.pdf"
-              download="Ojasvi_Resume_Google_APM_VITVellore.pdf"
-              className="px-4 py-2 rounded-lg bg-white hover:bg-blue-50 text-[#1260e6] font-mono text-xs font-bold uppercase tracking-wider shadow-md flex items-center gap-1.5"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>Resume PDF</span>
-            </a>
-            <button
-              onClick={() => handleOpenManifest('contact')}
-              className="px-4 py-2 rounded-lg bg-white/15 hover:bg-white/25 border border-white/30 text-white font-mono text-xs font-bold uppercase tracking-wider cursor-pointer"
-            >
-              Credentials &amp; Contact
-            </button>
-          </div>
-        </div>
-
-        <div className="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {CONTAINERS_DATA.map((container) => (
-            <div
-              key={container.id}
-              className="p-5 rounded-xl border border-white/20 shadow-xl flex flex-col justify-between"
-              style={{ backgroundColor: container.color }}
-            >
-              <div>
-                <div className="flex justify-between items-center mb-2">
-                  <span className="font-mono text-xs uppercase font-bold text-white/90">
-                    {container.num} / {container.label}
-                  </span>
-                  <button
-                    onClick={() => handleOpenManifest(container.manifestTab)}
-                    className="p-1.5 bg-black/40 rounded-full hover:bg-black/60 text-white cursor-pointer"
-                    aria-label={`Open ${container.label}`}
-                  >
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                </div>
-
-                <h3 className="text-base font-bold text-white mb-1.5">{container.headline}</h3>
-                <p className="text-xs text-white/90 leading-relaxed mb-3">{container.description}</p>
-
-                <div className="flex flex-wrap gap-1.5 mb-4">
-                  {container.tags.map((tag, i) => {
-                    const href = container.tagLinks?.[tag];
-                    if (href) {
-                      const isExternal = href.startsWith('http');
-                      return (
-                        <a
-                          key={i}
-                          href={href}
-                          target={isExternal ? '_blank' : undefined}
-                          rel={isExternal ? 'noopener noreferrer' : undefined}
-                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/20 hover:bg-white/30 border border-white/30 text-[10px] font-mono text-white underline"
-                        >
-                          <span>{tag}</span>
-                          <ExternalLink className="w-2.5 h-2.5" />
-                        </a>
-                      );
-                    }
-                    return (
-                      <span
-                        key={i}
-                        className="px-2 py-0.5 rounded-full bg-black/30 border border-white/10 text-[10px] font-mono text-white"
-                      >
-                        {tag}
-                      </span>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <button
-                onClick={() => handleOpenManifest(container.manifestTab)}
-                className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-lg bg-black/50 hover:bg-black/70 text-white text-xs font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer border border-white/15"
-              >
-                <span>{container.ctaLabel}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          ))}
-        </div>
-      </div>
     </div>
   );
 }

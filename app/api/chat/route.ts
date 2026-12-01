@@ -87,9 +87,11 @@ export async function POST(req: NextRequest) {
       .map((r, i) => `[${i + 1}] (${r.chunk.source} — ${r.chunk.title}): ${r.chunk.content}`)
       .join('\n\n');
 
-    // 4. If GEMINI_API_KEY is available, run grounded generation strictly over top-K retrieved chunks
+    // 4. If GEMINI_API_KEY is available, run grounded generation strictly over top-K retrieved chunks (4.5s timeout)
     const apiKey = process.env.GEMINI_API_KEY;
     if (apiKey) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 4500);
       try {
         const systemInstruction = `You are the portfolio AI assistant for Ojasvi Kathuria (she/her). Answer the user's question using ONLY the retrieved portfolio and resume context below. You MAY synthesize reasonable, grounded evaluations (such as why to hire her, her strengths, or honest limitations/why not to hire her) directly from the facts in the context. Do NOT invent metrics, employers, or revenue not in the context. If the answer is truly absent from the context, say "That is not in my portfolio" and suggest the closest section. Keep answers clear, concise (under 110 words), and name the relevant projects or sources.`;
 
@@ -98,6 +100,7 @@ export async function POST(req: NextRequest) {
           {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
+            signal: controller.signal,
             body: JSON.stringify({
               contents: [
                 {
@@ -127,6 +130,8 @@ export async function POST(req: NextRequest) {
         }
       } catch (err) {
         console.error('Gemini API fetch error:', err);
+      } finally {
+        clearTimeout(timeoutId);
       }
     }
 

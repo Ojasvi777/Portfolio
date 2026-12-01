@@ -89,7 +89,7 @@ export default function ImageCarousel({
     >
       {/* Slide Image Container */}
       <div className="relative w-full h-full overflow-hidden flex items-center justify-center bg-gradient-to-b from-[#0a1122] to-[#040813]">
-        <AnimatePresence initial={false} custom={direction} mode="popLayout">
+        <AnimatePresence initial={false} custom={direction} mode="wait">
           <motion.div
             key={currentIndex}
             custom={direction}
@@ -104,10 +104,9 @@ export default function ImageCarousel({
                 src={currentImage.src}
                 alt={currentImage.alt || currentImage.caption || 'Product screenshot'}
                 fill
-                sizes="(max-width: 768px) 100vw, 420px"
+                sizes="(max-width: 768px) 92vw, 420px"
                 className="object-contain drop-shadow-md"
-                unoptimized
-                priority
+                unoptimized={currentImage.src.endsWith('.svg')}
                 onError={(e: any) => {
                   const target = e.target as HTMLImageElement;
                   if (target.src && !target.src.includes('ojasvi.png')) {
@@ -122,7 +121,7 @@ export default function ImageCarousel({
             {/* Slide Caption Badge */}
             {currentImage.caption && (
               <div className="absolute bottom-2 left-2 right-12 z-10 pointer-events-none">
-                <span className="inline-block px-2.5 py-1 rounded-md bg-black/85 backdrop-blur-md border border-white/20 text-[11px] font-mono text-white truncate max-w-full pointer-events-auto shadow-lg">
+                <span className="inline-block px-2.5 py-1 rounded-md bg-black/90 border border-white/20 text-[11px] font-mono text-white truncate max-w-full pointer-events-auto shadow-lg">
                   {currentImage.caption}
                 </span>
               </div>

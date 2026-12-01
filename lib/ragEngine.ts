@@ -343,8 +343,69 @@ export function getKnowledgeCorpus(): KnowledgeChunk[] {
   return cachedCorpus;
 }
 
-export function semanticSearch(query: string, topK = 6): ScoredChunk[] {
+interface IndexedChunk {
+  chunk: KnowledgeChunk;
+  docLen: number;
+  tfMap: Map<string, number>;
+  titleTagTokens: Set<string>;
+  docTrigrams: Map<string, number>;
+  titleLower: string;
+  contentLower: string;
+}
+
+interface SearchIndex {
+  items: IndexedChunk[];
+  df: Map<string, number>;
+  avgDocLen: number;
+  corpusTextLower: string;
+}
+
+let cachedIndex: SearchIndex | null = null;
+
+function getSearchIndex(): SearchIndex {
+  if (cachedIndex !== null) return cachedIndex;
+
   const corpus = getKnowledgeCorpus();
+  const N = Math.max(1, corpus.length);
+  const df = new Map<string, number>();
+  let totalLen = 0;
+
+  const items: IndexedChunk[] = corpus.map((chunk) => {
+    const docTokens = tokenize(`${chunk.title} ${chunk.tags.join(' ')} ${chunk.content}`, true);
+    const titleTagTokens = new Set(tokenize(`${chunk.title} ${chunk.tags.join(' ')}`, true));
+    const docLen = Math.max(1, docTokens.length);
+    totalLen += docLen;
+
+    const tfMap = new Map<string, number>();
+    const unique = new Set<string>();
+    for (const t of docTokens) {
+      tfMap.set(t, (tfMap.get(t) || 0) + 1);
+      unique.add(t);
+    }
+    unique.forEach((t) => df.set(t, (df.get(t) || 0) + 1));
+
+    return {
+      chunk,
+      docLen,
+      tfMap,
+      titleTagTokens,
+      docTrigrams: charTrigrams(`${chunk.title} ${chunk.content}`),
+      titleLower: chunk.title.toLowerCase(),
+      contentLower: chunk.content.toLowerCase()
+    };
+  });
+
+  cachedIndex = {
+    items,
+    df,
+    avgDocLen: totalLen / N,
+    corpusTextLower: corpus.map((c) => `${c.title} ${c.content}`.toLowerCase()).join(' ')
+  };
+  return cachedIndex;
+}
+
+export function semanticSearch(query: string, topK = 6): ScoredChunk[] {
+  const { items, df, avgDocLen } = getSearchIndex();
   const qLower = query.toLowerCase();
   const baseTokens = tokenize(query, true);
 
@@ -361,30 +422,18 @@ export function semanticSearch(query: string, topK = 6): ScoredChunk[] {
 
   const queryTokenList = Array.from(expandedTokens);
   const queryTrigrams = charTrigrams(query);
-
-  // Document frequency for BM25 IDF
-  const N = corpus.length;
-  const docTokensList = corpus.map((c) => tokenize(`${c.title} ${c.tags.join(' ')} ${c.content}`, true));
-  const avgDocLen = docTokensList.reduce((acc, t) => acc + t.length, 0) / Math.max(1, N);
-
-  const df = new Map<string, number>();
-  for (const tokens of docTokensList) {
-    const unique = new Set(tokens);
-    unique.forEach((t) => df.set(t, (df.get(t) || 0) + 1));
-  }
-
+  const N = items.length;
   const k1 = 1.4;
   const b = 0.65;
 
-  const scored: ScoredChunk[] = corpus.map((chunk, idx) => {
-    const docTokens = docTokensList[idx];
-    const titleTagTokens = new Set(tokenize(`${chunk.title} ${chunk.tags.join(' ')}`, true));
-    const docLen = Math.max(1, docTokens.length);
+  const importantPhrases = [
+    'wise work', 'meharsoft', 'stageconnect', 'finassist', 'cropsky',
+    'perplexity', 'auto-tune', 'autotune', 'dramatics', 'zudio',
+    'smart india', 'jetro', 'caterpillar', 'license verification'
+  ];
 
-    const tfMap = new Map<string, number>();
-    for (const t of docTokens) {
-      tfMap.set(t, (tfMap.get(t) || 0) + 1);
-    }
+  const scored: ScoredChunk[] = items.map((item) => {
+    const { chunk, docLen, tfMap, titleTagTokens, docTrigrams, titleLower, contentLower } = item;
 
     // 1. BM25 lexical & expanded concept score
     let bm25 = 0;
@@ -409,18 +458,10 @@ export function semanticSearch(query: string, topK = 6): ScoredChunk[] {
     }
 
     // 3. Character 3-gram cosine similarity (catches typos & surface variants)
-    const docTrigrams = charTrigrams(`${chunk.title} ${chunk.content}`);
     const triSim = cosineSimilarity(queryTrigrams, docTrigrams);
 
     // 4. Exact entity/title phrase match boost + preference for curated chunks
-    const titleLower = chunk.title.toLowerCase();
-    const contentLower = chunk.content.toLowerCase();
     let phraseBoost = 0;
-    const importantPhrases = [
-      'wise work', 'meharsoft', 'stageconnect', 'finassist', 'cropsky',
-      'perplexity', 'auto-tune', 'autotune', 'dramatics', 'zudio',
-      'smart india', 'jetro', 'caterpillar', 'license verification'
-    ];
     for (const phrase of importantPhrases) {
       if (qLower.includes(phrase) && (titleLower.includes(phrase) || contentLower.includes(phrase))) {
         phraseBoost += titleLower.includes(phrase) ? 8.0 : 4.0;
@@ -504,9 +545,9 @@ export function synthesizeLocalRagAnswer(query: string, retrieved: ScoredChunk[]
   const qLower = query.toLowerCase().trim();
   const skillProbeMatch = qLower.match(/(?:know|use|worked with|experience with|experience in|familiar with)\s+([a-z0-9+#.\-\s]{2,40})/);
   if (skillProbeMatch) {
-    const corpusText = getKnowledgeCorpus().map((c) => `${c.title} ${c.content}`.toLowerCase()).join(' ');
+    const { corpusTextLower } = getSearchIndex();
     const probedTerms = tokenize(skillProbeMatch[1], true).filter((t) => t.length >= 2 && !['any', 'tool', 'tools', 'tech', 'stack', 'skill', 'skills', 'language', 'languages'].includes(t));
-    if (probedTerms.length > 0 && probedTerms.every((t) => !corpusText.includes(t))) {
+    if (probedTerms.length > 0 && probedTerms.every((t) => !corpusTextLower.includes(t))) {
       return {
         reply:
           "That is not in my portfolio. Ojasvi's documented skills focus on Product Management (PRDs, user research, MoSCoW, AI evals), AI/ML (Python, RAG, FAISS, XGBoost, CNNs, OpenCV), and Full-Stack Software (TypeScript, Next.js, React, FastAPI, PostgreSQL, AWS, Docker). See /toolkit for the full list.",

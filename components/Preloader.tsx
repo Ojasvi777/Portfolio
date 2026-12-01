@@ -14,11 +14,11 @@ export default function Preloader() {
       return;
     }
 
-    // Fast, responsive entrance: 600ms total
+    // Fast, non-blocking entrance: 150ms
     const timer = setTimeout(() => {
       setLoading(false);
       sessionStorage.setItem('ojasvi_depot_preloader_seen', 'true');
-    }, 600);
+    }, 150);
 
     return () => clearTimeout(timer);
   }, []);
@@ -29,7 +29,7 @@ export default function Preloader() {
         <motion.div
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.35, ease: 'easeInOut' }}
+          transition={{ duration: 0.18, ease: 'easeOut' }}
           onClick={() => setLoading(false)}
           className="fixed inset-0 z-[99999] bg-[#1260e6] flex flex-col justify-between items-center pointer-events-auto select-none overflow-hidden cursor-pointer"
           title="Click to skip"

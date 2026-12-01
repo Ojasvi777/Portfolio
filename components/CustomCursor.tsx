@@ -18,27 +18,45 @@ export default function CustomCursor() {
     if (window.matchMedia('(pointer: coarse)').matches) return;
 
     let rafId = 0;
+    let isRunning = false;
 
     const tick = () => {
-      if (isVisibleRef.current) {
-        const dx = targetRef.current.x - trailingRef.current.x;
-        const dy = targetRef.current.y - trailingRef.current.y;
-        trailingRef.current.x += dx * 0.25;
-        trailingRef.current.y += dy * 0.25;
-
-        const offset = isHoveredRef.current ? 22 : 14;
-        if (ringRef.current) {
-          ringRef.current.style.transform = `translate3d(${trailingRef.current.x - offset}px, ${
-            trailingRef.current.y - offset
-          }px, 0)`;
-        }
-        if (dotRef.current) {
-          dotRef.current.style.transform = `translate3d(${targetRef.current.x - 3}px, ${
-            targetRef.current.y - 3
-          }px, 0)`;
-        }
+      if (!isVisibleRef.current) {
+        isRunning = false;
+        return;
       }
-      rafId = requestAnimationFrame(tick);
+
+      const dx = targetRef.current.x - trailingRef.current.x;
+      const dy = targetRef.current.y - trailingRef.current.y;
+
+      if (Math.abs(dx) < 0.25 && Math.abs(dy) < 0.25) {
+        trailingRef.current.x = targetRef.current.x;
+        trailingRef.current.y = targetRef.current.y;
+        isRunning = false;
+      } else {
+        trailingRef.current.x += dx * 0.35;
+        trailingRef.current.y += dy * 0.35;
+        rafId = requestAnimationFrame(tick);
+      }
+
+      const offset = isHoveredRef.current ? 22 : 14;
+      if (ringRef.current) {
+        ringRef.current.style.transform = `translate3d(${trailingRef.current.x - offset}px, ${
+          trailingRef.current.y - offset
+        }px, 0)`;
+      }
+      if (dotRef.current) {
+        dotRef.current.style.transform = `translate3d(${targetRef.current.x - 3}px, ${
+          targetRef.current.y - 3
+        }px, 0)`;
+      }
+    };
+
+    const startLoop = () => {
+      if (!isRunning) {
+        isRunning = true;
+        rafId = requestAnimationFrame(tick);
+      }
     };
 
     const handleMouseMove = (e: MouseEvent) => {
@@ -49,31 +67,34 @@ export default function CustomCursor() {
         setIsVisible(true);
       }
 
+      // Snap center dot immediately on mousemove for zero input lag
+      if (dotRef.current) {
+        dotRef.current.style.transform = `translate3d(${e.clientX - 3}px, ${e.clientY - 3}px, 0)`;
+      }
+
       const target = e.target as HTMLElement | null;
-      const hovering = Boolean(
-        target &&
-          (target.closest('button') ||
-            target.closest('a') ||
-            target.closest('[role="button"]') ||
-            target.closest('input'))
-      );
+      const hovering = Boolean(target?.closest('button, a, [role="button"], input'));
       if (hovering !== isHoveredRef.current) {
         isHoveredRef.current = hovering;
         setIsHovered(hovering);
       }
+
+      startLoop();
     };
 
     const handleMouseLeave = () => {
       isVisibleRef.current = false;
+      isRunning = false;
+      cancelAnimationFrame(rafId);
       setIsVisible(false);
     };
     const handleMouseEnter = () => {
       isVisibleRef.current = true;
       setIsVisible(true);
+      startLoop();
     };
 
-    rafId = requestAnimationFrame(tick);
-    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
     document.addEventListener('mouseleave', handleMouseLeave);
     document.addEventListener('mouseenter', handleMouseEnter);
 
@@ -92,20 +113,19 @@ export default function CustomCursor() {
       {/* Outer Trailing Ring */}
       <div
         ref={ringRef}
-        className="fixed rounded-full pointer-events-none border transition-[width,height,border-color,background-color] duration-75 ease-out"
+        className="fixed rounded-full pointer-events-none border transition-[width,height,border-color,background-color] duration-75 ease-out will-change-transform"
         style={{
           width: isHovered ? 44 : 28,
           height: isHovered ? 44 : 28,
           borderColor: isHovered ? 'rgba(138, 180, 248, 0.7)' : 'rgba(255, 255, 255, 0.35)',
-          backgroundColor: isHovered ? 'rgba(138, 180, 248, 0.08)' : 'transparent',
-          boxShadow: isHovered ? '0 0 15px rgba(138, 180, 248, 0.4)' : 'none'
+          backgroundColor: isHovered ? 'rgba(138, 180, 248, 0.08)' : 'transparent'
         }}
       />
 
       {/* Center High-precision Dot */}
       <div
         ref={dotRef}
-        className="fixed w-1.5 h-1.5 rounded-full bg-blue-400 pointer-events-none"
+        className="fixed w-1.5 h-1.5 rounded-full bg-blue-400 pointer-events-none will-change-transform"
       />
     </div>
   );

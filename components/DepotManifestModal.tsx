@@ -81,11 +81,8 @@ export default function DepotManifestModal({
   if (!isOpen) return null;
 
   const handleGenerateKey = () => {
-    setIsGeneratingKey(true);
-    setTimeout(() => {
-      setIsGeneratingKey(false);
-      setApiKeyGenerated(true);
-    }, 450);
+    setIsGeneratingKey(false);
+    setApiKeyGenerated(true);
   };
 
   const handleCopyCredentials = () => {
@@ -112,7 +109,7 @@ export default function DepotManifestModal({
     : null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 md:p-6 bg-[#04112e]/85 backdrop-blur-md">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 md:p-6 bg-[#04112e]/90">
       <motion.div
         initial={{ opacity: 0, scale: 0.94, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
